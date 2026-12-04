@@ -17,7 +17,7 @@
 
 ## المعمارية المستهدفة
 
-React Native وTypeScript للتطبيقين، NestJS وNode.js وTypeScript وREST/OpenAPI للخادم، PostgreSQL وStorage على Supabase، FCM للإشعارات. Monorepo مع pnpm workspaces وحزم UI وعقود وعميل API مشتركة؛ لا منطق مالي في الموبايل. SQL migrations عبر Supabase CLI وpg ومسار مالي ضيق، دون ORM في البداية. Supabase Auth للمصادقة مبدئياً وصلاحيات التطبيق في الخادم. Expo Development Build خيار التأسيس الأساسي بشرط تجربة توافق؛ تثبت نسخ المكتبات وأدنى Android في P3، ولا استضافة مدفوعة مهيأة حالياً.
+React Native وTypeScript للتطبيقين، NestJS وNode.js وTypeScript وREST/OpenAPI للخادم، PostgreSQL وStorage على Supabase، FCM للإشعارات. مستودع يجمع customer وadmin وbackend كمشاريع مستقلة بحزم وlockfiles خاصة، وفق ADR-021؛ pnpm مدير الحزم، ومرجع UI/العقود مشترك دون إلزام runtime خارجي للمعاينتين. لا منطق مالي إنتاجي في الموبايل. SQL migrations عبر Supabase CLI وpg ومسار مالي ضيق، دون ORM في البداية. Supabase Auth للمصادقة مبدئياً وصلاحيات التطبيق في الخادم. Expo Development Build خيار التأسيس الأساسي بشرط تجربة توافق؛ تثبت نسخ المكتبات وأدنى Android في P3، ولا استضافة مدفوعة مهيأة حالياً.
 
 مهارات Unprompted وUI/UX Pro Max وReact Native Reusables مثبتة محلياً وتستخدم عبر مراحل UI كلها؛ [حوكمة المهارات](design/SKILLS_SETUP.md) و[DESIGN.md](../DESIGN.md) وAGENTS.md مرجع الاستمرارية، لا قالب جاهز ينسخ للمتبرع والإدارة.
 
@@ -25,7 +25,7 @@ React Native وTypeScript للتطبيقين، NestJS وNode.js وTypeScript وR
 
 ## هيكل المستودع المستهدف
 
-الشجرة التالية هدف مستقبلي؛ الموجود فعلاً الحزمة الأصلية والوثائق ونموذج P2 في docs/design/prototype وtokens/عقود packages/ui وأدوات فحص التصميم فقط. لا apps أو monorepo runtime بعد.
+الشجرة التالية هدف مستقبلي؛ الموجود فعلاً الحزمة الأصلية والوثائق ونموذج P2 في docs/design/prototype وtokens/عقود packages/ui وأدوات فحص التصميم فقط. أضيفت customer وadmin كمعاينتي Expo مستقلتين وbackend مع health فقط؛ بنية الوحدات المالية أدناه مستهدفة.
 
 ```text
 ataa/
@@ -37,10 +37,9 @@ ataa/
   ARCHITECTURE_DECISIONS.md         # مدخل إلى docs
   PROGRESS.md                      # مدخل إلى docs
   docs/                           # الوثائق الـ12 + تقرير المراجعة
-  apps/
-    donor-mobile/src/{screens,features,navigation}/
-    admin-mobile/src/{screens,features,navigation}/
-    api/src/modules/
+  customer/src/{screens,features,navigation}/
+  admin/src/{screens,features,navigation}/
+  backend/src/modules/
       auth/ users/ roles-permissions/ campaigns/ payment-methods/
       donations/ receipt-review/ ledger/ reports/ notifications/ audit/ uploads/
   packages/
@@ -69,11 +68,11 @@ ataa/
 | P0: فهم وتوثيق | جرد 16 ملفاً، مراجعة SQL والهوية، إعداد `docs/*.md` ومداخل الجذر وتصحيح مراجع الهوية | تغطية كل المصادر، سجل تعارضات وقرارات وخطة؛ فحص الروابط والاتساق؛ التقرير في PROGRESS | الطلب الحالي |
 | P1: تثبيت المنتج وتحديد جاهزية التشغيل | قصص ومتطلبات وقرارات مفوضة وصلاحيات وانتقالات وقبول وسجل مواد الجهة؛ `docs/PRODUCT_BACKLOG.md`, `ACCEPTANCE_SCENARIOS.md`, `ROLE_PERMISSION_MATRIX.md`, `STATE_TRANSITIONS.md`, `OPERATIONS_READINESS.md`, `acceptance/financial-examples.json`, وملفات المتطلبات/السياسات/DB/API/الأمان/القرارات والتقدم؛ المهارات الأساسية مثبتة سابقاً | كل FR/NFR/FIN بقصة وقبول، أمثلة صحيحة، صلاحيات وانتقالات واضحة وفحوص وثائق ناجحة؛ الناقص التشغيلي مسجل كشرط للفعل الحقيقي الذي يخصه. وفق ADR-019 اكتمال مواصفات P1 يتيح تصميم P2 اصطناعياً، لا تشغيل المال أو ادعاء تحقق المستندات | P0 وطلب P1 وتأكيد المدير وتفويض التفاصيل |
 | P2: UX والهوية | شاشات التطبيقين بما فيها المتأخر والتوثيق، RTL والخط وأصول الأيقونة والمقدمة؛ المهارات في كل شاشة؛ `docs/design/`, `packages/ui/` كنماذج فقط | Prototype للرحلات وحالاتها، إتاحة وشبكة ضعيفة واختبار استخدام واعتماد التصميم؛ بيانات مصطنعة فقط، لا حسابات حقيقية أو تفعيل تحصيل. DESIGN.md أساس وليس Prototype ناجحاً | نجاح مواصفات P1؛ مواد التشغيل تحرس الإنتاج لا التصميم الاصطناعي |
-| P3: تأسيس التقنية | إنشاء Git وmonorepo بعد التفويض، تثبيت النسخ وlockfile، تجربة Expo/FCM/رفع ملفات، CI وبيئات؛ ملفات الحزم و`apps/*`, `packages/*`, `.github/` | بناء التطبيقين والخادم، lint/typecheck، كشف أسرار، نجاح تجربة Android فعلية؛ تسجيل قرار Expo/ORM والاستضافة | P2 وقرارات الأدوات |
+| P3: تأسيس التقنية | إنشاء Git وmonorepo بعد التفويض، تثبيت النسخ وlockfile، تجربة Expo/FCM/رفع ملفات، CI وبيئات؛ ملفات الحزم و`customer/*`, `admin/*`, `backend/*`, `packages/*`, `.github/` | بناء التطبيقين والخادم، lint/typecheck، كشف أسرار، نجاح تجربة Android فعلية؛ تسجيل قرار Expo/ORM والاستضافة | P2 وقرارات الأدوات |
 | P4: DB والهوية والحدود الأمنية | migrations/RLS/GRANT، Auth وRBAC ورفع خاص وتدقيق؛ `supabase/*`, وحدات auth/users/roles/audit/uploads | تطبيق من قاعدة نظيفة، اختبارات anonymous وdonor A/B وstaff، تعطيل موظف، منع تسرب إيصال؛ لا صلاحيات واسعة عادية | P3 وقرارات المصادقة/الضيف |
 | P5: الحالات وطرق الدفع | دورة تمويل وتنفيذ مستقلتان، تحديث إثبات بصور وفيديوهات ونشر مدير، وبيانات مستفيد ونسخ طرق؛ modules campaigns/payment-methods وfeatures الإدارة | دورة حالة وتوثيق كامل؛ لا documented بلا صورة وفيديو؛ منع وصول drafts/receipts للعامة؛ snapshot وتغييره دون تغيير القديم | P4 |
 | P6: نواة التبرع والاعتماد | طلب عادي/متأخر/رفع/إرسال/مراجعة صور/رفض/اعتماد وعكس مدير وفتح مدير وidempotency/outbox؛ modules donations/receipt-review/ledger واختبارات | اعتمادان متزامنان مع فائض، rollback كامل، متأخر لا يعيد الفتح، رفض عكس/فتح من كل غير المدير؛ FCM خارج معاملة المال | P5 والسياسات المالية الحالية |
-| P7: الرحلتان على Android | ربط التطبيقين بالـAPI والضيف والمتأخر وعرض التوثيق ومشاركة/FCM؛ حساب وOTP خلف feature flag؛ `apps/*-mobile`, `packages/api-client` | E2E وهمي من النشر إلى الاعتماد ثم توثيق التنفيذ؛ انقطاع/إعادة إرسال؛ RTL وإتاحة وأجهزة فعلية مع المهارات؛ OTP غير المهيأ unavailable وحساب الهاتف لا يعد مقبولاً قبل اختبار المزود | P6 وتجربة FCM؛ مزود OTP اعتماد فرعي للحساب فقط |
+| P7: الرحلتان على Android | ربط التطبيقين بالـAPI والضيف والمتأخر وعرض التوثيق ومشاركة/FCM؛ حساب وOTP خلف feature flag؛ `customer/*`, `admin/*`, `packages/api-client` | E2E وهمي من النشر إلى الاعتماد ثم توثيق التنفيذ؛ انقطاع/إعادة إرسال؛ RTL وإتاحة وأجهزة فعلية مع المهارات؛ OTP غير المهيأ unavailable وحساب الهاتف لا يعد مقبولاً قبل اختبار المزود | P6 وتجربة FCM؛ مزود OTP اعتماد فرعي للحساب فقط |
 | P8: تقارير وتسوية وتشغيل | PDF/XLSX/CSV وتطابق دفتر/إجماليات، لوحة متابعة outbox واستعادة DB والملفات؛ reports و`docs/runbooks/` | تطابق صافي القيود والتقارير مع فائض وعكس، مقاومة formula injection، PDF عربي؛ استعادة قاعدة وإيصال فعليين وهميين وقياس RPO/RTO | P7 وسياسات الاحتفاظ والاستعادة |
 | P9: تقوية وإطلاق محدود | فحص أمن وأداء وتحمل، تجريب داخلي، شكاوى وخصوصية وتوقيع Android؛ `tests/security`, إعدادات نشر وrunbooks | لا عيوب حرجة/عالية مفتوحة، موافقة التشغيل والمستندات، تنبيهات مجربة، تدقيق الرحلة كاملة؛ تقرير Go/No-Go | P8 وإثباتات الجهة |
 | P10: إطلاق عام | نشر المتجر بعد اعتماد صاحب المشروع، مراقبة ودعم وخطة رجوع | نسخة موقعة مع سياسة خصوصية ودعم ومسؤول حوادث؛ تحقق ما بعد النشر وتقرير مرحلة | P9 وتفويض النشر |
@@ -91,3 +90,7 @@ ataa/
 ## متابعة P2 الحالية
 
 [خطة P2](design/P2_PLAN.md) و[الشاشات](design/SCREEN_SPEC.md) و[تقرير المراجعة](P2_REVIEW.md) تسجل المخرجات الفعلية. انتهت مسودة النموذج وفحوصها الآلية؛ لا اعتماد تصميم أو اختبار استخدام بشري أو أصول Android نهائية متحقق. بوابة P3 لم تجتز، وتظل مواد OP تحرس التشغيل الحقيقي.
+
+## تحديث المجلدات والمعاينة بطلب المستخدم
+
+المسارات المعتمدة customer وadmin وbackend في الجذر، بحزم وlockfiles مستقلة دون شرط workspace root، وفق ADR-021. طلب رابطَي Expo فوّض تأسيس Native محدوداً من P3 قبل اكتمال مراجعة P2، وفق ADR-022؛ لا يمثل اجتياز P2 أو P3 أو تشغيل المال. [دليل التشغيل وحالة الروابط](EXPO_PREVIEW.md) و[تقرير التحقق](EXPO_REVIEW.md) هما المرجع الحالي لهذه الإضافة.

@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import os
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -9,7 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'docs/review/p2'
 errors = []
 links = 0
-markdown = [p for p in ROOT.rglob('*.md') if '.git' not in p.parts]
+files = []
+for directory, dirs, names in os.walk(ROOT):
+    dirs[:] = [d for d in dirs if d not in {'.git', 'node_modules', '.expo', 'dist', 'coverage', '__pycache__'}]
+    files.extend(Path(directory) / name for name in names)
+markdown = [p for p in files if p.suffix == '.md']
 for path in markdown:
     content = path.read_text(encoding='utf-8')
     if '\ufffd' in content:
@@ -22,7 +27,7 @@ for path in markdown:
         if not (path.parent / unquote(target)).exists():
             errors.append(f'Broken link in {path.relative_to(ROOT)}: {target}')
 
-json_files = [p for p in ROOT.rglob('*.json') if '.git' not in p.parts]
+json_files = [p for p in files if p.suffix == '.json']
 for path in json_files:
     json.loads(path.read_text())
 
@@ -80,14 +85,14 @@ for fg,bg,threshold in pairs:
     contrast_rows.append({'foreground':fg,'background':bg,'fg':colors[fg],'bg':colors[bg],'ratio':round(ratio,2),'threshold':threshold,'pass':ratio>=threshold})
     if ratio < threshold:
         errors.append(f'Contrast below threshold: {fg} on {bg}')
-(OUT / 'contrast.json').write_text(json.dumps({'scope':'P2 static opaque token pairs, standard WCAG relative luminance; not photographic or native overlay contrast','pairs':contrast_rows,'checksPass':all(r['pass'] for r in contrast_rows)},indent=2))
+(ROOT / 'docs/review/expo/contrast.json').write_text(json.dumps({'scope':'P2 static opaque token pairs, standard WCAG relative luminance; not photographic or native overlay contrast','pairs':contrast_rows,'checksPass':all(r['pass'] for r in contrast_rows)},indent=2))
 
 font = ROOT / 'docs/design/assets/fonts/NotoSansArabic.ttf'
-report={'date':'2026-12-04','scope':'P2 documentation, static fixtures/tokens/source preservation; not runtime product security',
+report={'date':'2026-12-04','scope':'Current repository documentation, P2 source preservation and static tokens; not runtime product security',
         'baselineFiles':len(inventory['files']),'markdownFiles':len(markdown),'jsonFiles':len(json_files),
         'localLinks':links,'screens':len(screens),'originalFilesPreserved':len(preserve),'contrastPairs':len(pairs),
         'font':{'source':'https://github.com/google/fonts/tree/main/ofl/notosansarabic','bytes':font.stat().st_size,'sha256':hashlib.sha256(font.read_bytes()).hexdigest(),'license':'SIL Open Font License 1.1'},
         'errors':errors,'checksPass':not errors}
-(OUT / 'document-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+(ROOT / 'docs/review/expo/document-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print(json.dumps(report,ensure_ascii=False))
 raise SystemExit(1 if errors else 0)

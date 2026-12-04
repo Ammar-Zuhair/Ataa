@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "عطاء — العميل",
+    "slug": "ataa-customer",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.jpg",
+    "scheme": "ataa-customer",
+    "android": {
+      "package": "org.ataa.customer",
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "extra": {
+      "previewOnly": true
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-04",
+  "scope": "React Native Web exports; native Android build/device/TalkBack not tested here",
+  "checks": [
+    {
+      "check": "Customer guest flow validates amount, retains reference, gates receipt send and corrects rejected image",
+      "status": "passed",
+      "scope": "RN Web preview"
+    },
+    {
+      "check": "Closed campaign has no new transfer CTA; late submission has no account; OTP unavailable",
+      "status": "passed",
+      "scope": "RN Web preview"
+    },
+    {
+      "check": "Admin review requires matches/reason; approval and linked reversal happen once in mock state",
+      "status": "passed",
+      "scope": "RN Web preview"
+    },
+    {
+      "check": "Role guard and independent export permission; proof needs photo/video and withdrawal removes public claim",
+      "status": "passed",
+      "scope": "RN Web preview"
+    },
+    {
+      "check": "25 screens across 320/390/800 landscape: no horizontal page overflow or JS runtime errors",
+      "status": "passed",
+      "scope": "RN Web preview"
+    }
+  ],
+  "runtimeErrors": [],
+  "checksPass": true
+}

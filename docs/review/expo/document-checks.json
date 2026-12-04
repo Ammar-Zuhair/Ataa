@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04",
+  "scope": "Current repository documentation, P2 source preservation and static tokens; not runtime product security",
+  "baselineFiles": 50,
+  "markdownFiles": 52,
+  "jsonFiles": 36,
+  "localLinks": 171,
+  "screens": 25,
+  "originalFilesPreserved": 15,
+  "contrastPairs": 26,
+  "font": {
+    "source": "https://github.com/google/fonts/tree/main/ofl/notosansarabic",
+    "bytes": 844676,
+    "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+    "license": "SIL Open Font License 1.1"
+  },
+  "errors": [],
+  "checksPass": true
+}

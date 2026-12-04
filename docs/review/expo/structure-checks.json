@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-04",
+  "projects": [
+    {
+      "name": "customer",
+      "localImportsChecked": 8,
+      "package": "ataa-customer",
+      "separateLockfile": true
+    },
+    {
+      "name": "admin",
+      "localImportsChecked": 8,
+      "package": "ataa-admin",
+      "separateLockfile": true
+    },
+    {
+      "name": "backend",
+      "localImportsChecked": 0,
+      "package": "ataa-backend",
+      "separateLockfile": true
+    }
+  ],
+  "identities": [
+    {
+      "name": "عطاء — العميل",
+      "slug": "ataa-customer",
+      "version": "0.1.0",
+      "orientation": "default",
+      "userInterfaceStyle": "light",
+      "icon": "./assets/icon.jpg",
+      "scheme": "ataa-customer",
+      "android": {
+        "package": "org.ataa.customer",
+        "softwareKeyboardLayoutMode": "resize"
+      },
+      "extra": {
+        "previewOnly": true
+      },
+      "web": {
+        "bundler": "metro"
+      }
+    },
+    {
+      "name": "عطاء — الإدارة",
+      "slug": "ataa-admin",
+      "version": "0.1.0",
+      "orientation": "default",
+      "userInterfaceStyle": "light",
+      "icon": "./assets/icon.jpg",
+      "scheme": "ataa-admin",
+      "android": {
+        "package": "org.ataa.admin",
+        "softwareKeyboardLayoutMode": "resize"
+      },
+      "extra": {
+        "previewOnly": true
+      },
+      "web": {
+        "bundler": "metro"
+      }
+    }
+  ],
+  "errors": [],
+  "checksPass": true,
+  "scope": "Standalone manifests, local imports and shared design/asset snapshots; does not verify APK/device or backend security"
+}
