@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Aden",
+  "scope": "P1 specification coverage, static permission matrix, arithmetic, document links/encoding and source preservation only",
+  "requirements": 31,
+  "stories": 22,
+  "acceptanceScenariosDesigned": 44,
+  "runtimeScenariosExecuted": 0,
+  "uncoveredRequirements": [],
+  "unreferencedAcceptance": [],
+  "managerOnlyPermissionChecks": [
+    {
+      "permission": "campaigns.reopen",
+      "pass": true
+    },
+    {
+      "permission": "donations.reverse",
+      "pass": true
+    },
+    {
+      "permission": "payment_methods.approve",
+      "pass": true
+    },
+    {
+      "permission": "campaign_updates.publish",
+      "pass": true
+    },
+    {
+      "permission": "campaign_updates.withdraw",
+      "pass": true
+    },
+    {
+      "permission": "users.platform_manager.manage",
+      "pass": true
+    }
+  ],
+  "financialExamples": [
+    {
+      "id": "EX-01",
+      "acceptance": "AC-10",
+      "actual": {
+        "confirmed": "0",
+        "remaining": "100",
+        "surplus": "0"
+      },
+      "expected": {
+        "confirmed": "0",
+        "remaining": "100",
+        "surplus": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "EX-02",
+      "acceptance": "AC-11",
+      "actual": {
+        "confirmed": "30",
+        "remaining": "70",
+        "surplus": "0"
+      },
+      "expected": {
+        "confirmed": "30",
+        "remaining": "70",
+        "surplus": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "EX-03",
+      "acceptance": "AC-13",
+      "actual": {
+        "confirmed": "120",
+        "remaining": "0",
+        "surplus": "20"
+      },
+      "expected": {
+        "confirmed": "120",
+        "remaining": "0",
+        "surplus": "20"
+      },
+      "pass": true
+    },
+    {
+      "id": "EX-04",
+      "acceptance": "AC-12",
+      "actual": {
+        "confirmed": "30",
+        "remaining": "70",
+        "surplus": "0"
+      },
+      "expected": {
+        "confirmed": "30",
+        "remaining": "70",
+        "surplus": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "EX-05",
+      "acceptance": "AC-13",
+      "actual": {
+        "confirmed": "130",
+        "remaining": "0",
+        "surplus": "30"
+      },
+      "expected": {
+        "confirmed": "130",
+        "remaining": "0",
+        "surplus": "30"
+      },
+      "pass": true
+    },
+    {
+      "id": "EX-06",
+      "acceptance": "AC-16",
+      "actual": {
+        "confirmed": "135",
+        "remaining": "0",
+        "surplus": "35"
+      },
+      "expected": {
+        "confirmed": "135",
+        "remaining": "0",
+        "surplus": "35"
+      },
+      "pass": true
+    },
+    {
+      "id": "EX-07",
+      "acceptance": "AC-17",
+      "actual": {
+        "confirmed": "90",
+        "remaining": "10",
+        "surplus": "0"
+      },
+      "expected": {
+        "confirmed": "90",
+        "remaining": "10",
+        "surplus": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "EX-08",
+      "acceptance": "AC-28",
+      "actual": {
+        "confirmed": "115",
+        "remaining": "0",
+        "surplus": "15"
+      },
+      "expected": {
+        "confirmed": "115",
+        "remaining": "0",
+        "surplus": "15"
+      },
+      "pass": true
+    },
+    {
+      "id": "EX-09",
+      "acceptance": "AC-10",
+      "actual": {
+        "confirmed": "90",
+        "remaining": "10",
+        "surplus": "0"
+      },
+      "expected": {
+        "confirmed": "90",
+        "remaining": "10",
+        "surplus": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "EX-10",
+      "acceptance": "AC-14",
+      "actual": {
+        "confirmed": "90",
+        "remaining": "10",
+        "surplus": "0"
+      },
+      "expected": {
+        "confirmed": "90",
+        "remaining": "10",
+        "surplus": "0"
+      },
+      "pass": true
+    }
+  ],
+  "markdownFilesChecked": 39,
+  "jsonFilesParsed": 7,
+  "localLinksChecked": 95,
+  "brokenLocalLinks": [],
+  "sourcePreservation": [
+    {
+      "path": "02_التصميم_والهوية/atta_app_icon.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "02_التصميم_والهوية/ataa_intro.mp4",
+      "unchanged": true
+    },
+    {
+      "path": "03_قاعدة_البيانات/schema_initial.sql",
+      "unchanged": true
+    }
+  ],
+  "errors": [],
+  "checksPass": true,
+  "projectFilesExcludingGit": 50,
+  "stageOutcome": "P1 specifications complete; P2 synthetic design ready, not started. Real operational evidence remains pending under ADR-019."
+}

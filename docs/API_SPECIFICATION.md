@@ -2,6 +2,8 @@
 
 الحالة: عقد مستهدف محدث بقرارات P1 وتفويض التفاصيل، لا endpoints منفذة أو Swagger مولد. المصدر الأولي [نموذج API](../04_التنفيذ_والتقنية/02_نموذج_API.md)، والقرارات الحالية في [سياسات التشغيل](OPERATING_POLICIES.md). الأساس `/api/v1` عبر HTTPS؛ يثبت OpenAPI النهائي مع التنفيذ.
 
+الصلاحيات التفصيلية في [ROLE_PERMISSION_MATRIX.md](ROLE_PERMISSION_MATRIX.md)، وانتقالات الأوامر في [STATE_TRANSITIONS.md](STATE_TRANSITIONS.md)؛ لا يسمح endpoint عام بتجاوزهما.
+
 ## القواعد المشتركة المقترحة
 
 - Bearer access token موثق من Supabase Auth للحسابات؛ قدرة ضيف/جلسة scoped معتمدة وفق ADR-008/014. المرجع العام والهاتف ليسا اعتماداً.
@@ -13,23 +15,23 @@
 
 ## المسارات الواردة في الحزمة
 
-كل صف مستهدف وغير منفذ. صلاحيات الجدول حدود دنيا مقترحة؛ مصفوفة الأدوار تعتمد قبل P4.
+كل صف مستهدف وغير منفذ. صلاحيات الجدول ملخص للمصفوفة الحالية؛ دور المدير الإلزامي للسلطات المحجوزة لا يعوض بوجود permission مفردة.
 
 | الطريقة والمسار | الهوية/الإذن | المدخلات والنتيجة الجوهرية |
 |---|---|---|
-| GET /campaigns | عام | قائمة منشورة بترقيم؛ لا يعطل query فلاتر النشر من الخادم |
+| GET /campaigns | عام | قائمة واحدة لحالات سبق نشرها: published/completed/paused/expired؛ لا draft أو archived في الاكتشاف؛ query لا يتجاوز فلتر الرؤية |
 | GET /campaigns/:id | عام للمسموح عرضه | عنوان/وصف/وسائط ومبالغ مؤكدة/متبقي/فائض وحالة؛ لا هاتف/إيصال |
 | GET /campaigns/:id/payment-methods | زائر | قائمة طرق مختصرة؛ تفاصيل المستفيد/الحساب في استجابة إنشاء الطلب بعد اختيار الطريقة وثبوت snapshot |
 | POST /donations | ضيف محمي أو مستخدم | campaign_id، amount_yer، campaign_payment_method_id، الاسم/فاعل خير، الهاتف؛ 201 بمعرف ومرجع وawaiting_receipt وتعليمات snapshot في سياق مخول |
 | POST /donations/:id/receipt-upload-url | مالك/قدرة ضيف للتبرع | metadata محدودة؛ تصريح مسار خاص عشوائي لا يقبل storage_path اعتباطياً |
-| POST /donations/:id/submit-receipt | المالك نفسه | upload_id؛ فحص فعلي للملف ثم under_review؛ لا إدخال hash موثوق من العميل |
+| POST /donations/:id/submit-receipt | المالك نفسه | upload_id مفحوص؛ awaiting_receipt أو إعادة صورة rejected بإصدار جديد -> under_review مع حفظ الرفض السابق، دون تعديل مبلغ/طريقة صامت |
 | GET /donations/track/:publicReference | تحقق إضافي، ADR-008 | status ومرجع وسبب رفض آمن؛ لا بيانات شخصية أو رابط إيصال عام |
 | POST /auth/otp/request | زائر، rate limit | feature flag معطل حالياً؛ 503 OTP_UNAVAILABLE بلا ادعاء إرسال؛ عند التهيئة استجابة عامة لا تكشف وجود حساب |
 | POST /auth/otp/verify | حامل challenge عند تفعيل المزود | 503 عند التعطيل؛ تحقق مزود موثوق ثم جلسة وربط بالهاتف المثبت فقط |
-| GET /me/donations | مستخدم موثق | سجل مرتبط به وحده؛ الوصول للإيصال يُفوض منفصلاً |
+| GET /me/donations | مستخدم موثق | سجل donor_user_id المرتبط به فقط؛ لا بحث شامل بهاتف مطابق؛ الوصول للإيصال يُفوض منفصلاً |
 | POST /admin/campaigns | campaigns.create | مسودة validated، actor من الجلسة |
-| PATCH /admin/campaigns/:id | campaigns.edit | حقول مسموحة؛ لا إجماليات؛ تغيير الهدف/المستفيد بعد النشر حسب السياسة |
-| POST /admin/campaigns/:id/publish | campaigns.publish | تحقق اعتماد بيانات ووسائط وطريقة دفع؛ audit |
+| PATCH /admin/campaigns/:id | campaigns.edit؛ الحقول المالية المنشورة تتطلب المدير وcampaigns.financial_details.edit | لا إجماليات/status عام؛ الهدف/المستفيد المنشور بتغيير مدير مقفل ومدقق، ولا فتح تلقائي برفع هدف |
+| POST /admin/campaigns/:id/publish | campaigns.publish | draft فقط؛ تحقق بيانات ووسائط وحساب/طريقة معتمدة ووقت؛ ليس بديلاً عن reopen |
 | POST /admin/campaigns/:id/close | campaigns.close | سبب، إيقاف بدء الطلبات؛ لا محو التحويلات |
 | POST /admin/campaigns/:id/payment-methods | payment_methods.manage | ربط طريقة معتمدة بنسخة معلومات؛ لا تعديل نسخ عمليات قديمة |
 | GET /admin/donations | donations.view/review حسب الحقول | قائمة مراجعة بترقيم؛ لا رابط إيصال دائم |
@@ -56,12 +58,18 @@
 | POST /admin/campaign-updates/:id/media-upload-url | campaign_updates.create على الحالة | رفع خاص لصورة/فيديو إثبات مع حدود وأصل/نسخة وفحص، منفصل عن receipts |
 | POST /admin/campaign-updates/:id/submit-media | campaign_updates.create على الحالة | تثبيت upload_id مملوك ومفحوص، لا path يختاره العميل لمورد آخر |
 | POST /admin/campaign-updates/:id/publish | platform_manager وcampaign_updates.publish | مراجعة/موافقة نشر ووسائط؛ عند تعليم التنفيذ documented يلزم صورة وفيديو منشوران على الأقل |
+| POST /admin/campaign-updates/:id/withdraw | platform_manager وcampaign_updates.withdraw | سبب وإصدار محفوظ؛ سحب آخر إثبات يزيل ادعاء documented من العرض دون محو المال أو التاريخ |
+| POST /admin/payment-methods/:id/versions/:versionId/approve | platform_manager وpayment_methods.approve | اعتماد رسمي من المدير لنسخة بمالك ومرجع دليل وقرار/وقت؛ نسخة معدلة لا ترث الاعتماد تلقائياً |
+| POST /donations/:id/cancel | المالك | awaiting_receipt قبل إرسال صورة صالحة فقط؛ لا إلغاء under_review/approved أو حذف السجل |
+| POST /me/donations/:id/claim | حساب موثق وهاتف مطابق وcapability المورد | بعد تفعيل OTP؛ سر المورد في header محمي ومنقح من logs لا URL؛ لا ربط أو سحب تاريخ بالهاتف وحده |
 
 approved لحالة مغلقة يقبل فقط مالاً وقع وأُرسل كمسار متأخر أو طلب سابق؛ لا endpoint يعيد تشجيع بدء تحويل جديد تحت اسم late. لا يُعامل تاريخ العميل دليلاً موثوقاً، ولا تُخترع نسخة حساب تاريخية غير متاحة. توثيق التنفيذ عرض منفصل لا يصدر قيد صرف.
 
 ## نواقص تفصيل العقد المتبقية
 
 يلزم في P4 تثبيت DTO/OpenAPI لتفاصيل: دخول الموظف وتجديد/إنهاء الجلسة وتعطيله، CRUD طرق الدفع العامة وإيقافها، رفع/تثبيت وسائط تعريف الحالة، pause/archive، رابط قراءة إيصال مصرح، ربط تبرع ضيف بحساب بعد تفعيل OTP، تسجيل/سحب جهاز FCM، إصدارات/سحب تحديث تنفيذ، وحالة/تنزيل تقرير. العقود الجديدة أعلاه تغطي قرارات المال والتوثيق، ولا ندعي وجود تنفيذ لها أو اكتمال كل تفاصيل OpenAPI بعد.
+
+أسماء claim/withdraw/approve-version/cancel أعلاه ثبتت كعقد P1؛ المتبقي DTO/استجاباتها ونقل الاعتماد الآمن وRLS/GRANT في P4..P6، لا اختراع اسم جديد لنفس الأمر دون تحديث السجل. سحب اعتماد إصدار حساب يعالج ضمن عقد إدارة/تعطيل الطرق مع إذن المدير؛ لا يلغى snapshot قديم أو مال متأخر.
 
 مثال إنشاء مقترح (كل البيانات مصطنعة؛ UUID placeholder لا يصلح للتنفيذ):
 

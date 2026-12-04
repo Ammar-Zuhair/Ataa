@@ -1,0 +1,16 @@
+{
+  "scope": "Synthetic P1 specification examples; arithmetic verification only, no database or approval implementation",
+  "currency": "YER",
+  "examples": [
+    { "id": "EX-01", "acceptance": "AC-10", "description": "طلب قيد المراجعة لا يدخل دفتر المال", "target": "100", "ledgerAmounts": [], "unconfirmedAmounts": ["30"], "expected": { "confirmed": "0", "remaining": "100", "surplus": "0" } },
+    { "id": "EX-02", "acceptance": "AC-11", "description": "اعتماد أول دون بلوغ الهدف", "target": "100", "ledgerAmounts": ["30"], "unconfirmedAmounts": [], "expected": { "confirmed": "30", "remaining": "70", "surplus": "0" } },
+    { "id": "EX-03", "acceptance": "AC-13", "description": "الفائض يدخل كاملاً", "target": "100", "ledgerAmounts": ["90", "30"], "unconfirmedAmounts": [], "expected": { "confirmed": "120", "remaining": "0", "surplus": "20" } },
+    { "id": "EX-04", "acceptance": "AC-12", "description": "الدفتر المتوقع بعد طلب اعتماد مكرر يحوي قيداً واحداً", "target": "100", "ledgerAmounts": ["30"], "unconfirmedAmounts": [], "expected": { "confirmed": "30", "remaining": "70", "surplus": "0" } },
+    { "id": "EX-05", "acceptance": "AC-13", "description": "النتيجة المطلوبة لاعتمادين مستقلين دون فقد تحديث", "target": "100", "ledgerAmounts": ["90", "15", "25"], "unconfirmedAmounts": [], "expected": { "confirmed": "130", "remaining": "0", "surplus": "30" } },
+    { "id": "EX-06", "acceptance": "AC-16", "description": "تحويل متأخر بعد بلوغ الهدف", "target": "100", "ledgerAmounts": ["90", "30", "15"], "unconfirmedAmounts": [], "expected": { "confirmed": "135", "remaining": "0", "surplus": "35" } },
+    { "id": "EX-07", "acceptance": "AC-17", "description": "عكس كامل يعيد صافي المال دون فتح الحالة تلقائياً", "target": "100", "ledgerAmounts": ["90", "30", "-30"], "unconfirmedAmounts": [], "expected": { "confirmed": "90", "remaining": "10", "surplus": "0" } },
+    { "id": "EX-08", "acceptance": "AC-28", "description": "عملية تصحيح مرتبطة بعد العكس", "target": "100", "ledgerAmounts": ["90", "30", "-30", "25"], "unconfirmedAmounts": [], "expected": { "confirmed": "115", "remaining": "0", "surplus": "15" } },
+    { "id": "EX-09", "acceptance": "AC-10", "description": "مرفوض أو معلق لا يضاف إلى الصافي", "target": "100", "ledgerAmounts": ["90"], "unconfirmedAmounts": ["25", "40"], "expected": { "confirmed": "90", "remaining": "10", "surplus": "0" } },
+    { "id": "EX-10", "acceptance": "AC-14", "description": "الدفتر المتوقع بعد rollback كما كان قبل المحاولة", "target": "100", "ledgerAmounts": ["90"], "unconfirmedAmounts": [], "expected": { "confirmed": "90", "remaining": "10", "surplus": "0" } }
+  ]
+}
