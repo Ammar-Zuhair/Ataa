@@ -1,0 +1,19 @@
+:root {
+  --bg-canvas: #F5F8F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAF2ED;
+  --fg-primary: #132A20;
+  --fg-secondary: #40574B;
+  --fg-muted: #52675A;
+  --border-hairline: #D4DED7;
+  --border-control: #6B8073;
+  --accent: #166534;
+  --accent-fg: #FFFFFF;
+  --accent-pressed: #14532D;
+  --error: #9F1C26;
+  --error-bg: #FFF1F2;
+  --warning: #744500;
+  --warning-bg: #FFF6DF;
+  --touch-target: 48px;
+  --press-ms: 120ms;
+}

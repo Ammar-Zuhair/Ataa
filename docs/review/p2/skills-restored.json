@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-04",
+  "location": "/workspace/ataa-design-skills",
+  "method": "git checkouts at pinned commits then copy nine skill folders; no runtime packages",
+  "skills": [
+    {
+      "name": "unprompted",
+      "sha256": "2a12ccd15d43c5ffed41dead34b0b6250d0fb08fe20ca512684f6c89719ad422",
+      "matchesPinned": true
+    },
+    {
+      "name": "unprompted-direction",
+      "sha256": "38ce1192cddcbc8b9321f05dede0501e111d8d44101584448a3ec8e310e3a0db",
+      "matchesPinned": true
+    },
+    {
+      "name": "unprompted-ui",
+      "sha256": "602eada936c582f6d2fa34870dc153eda999621825298254d377e63b5a2c9473",
+      "matchesPinned": true
+    },
+    {
+      "name": "unprompted-mobile",
+      "sha256": "f34051ff31ac75c508341f2cbae4d07866e19c79e9737adb78ca6a1e6ce95e03",
+      "matchesPinned": true
+    },
+    {
+      "name": "unprompted-a11y",
+      "sha256": "060cffb4f3664952f466a1b363998fd8d5d50c264f63df738a159293dfb9ea61",
+      "matchesPinned": true
+    },
+    {
+      "name": "unprompted-copywriting",
+      "sha256": "bdcaa9807478fafb6c9fa9c9fe96d53d0e2eefe6d49b449959fde0730d8fefd6",
+      "matchesPinned": true
+    },
+    {
+      "name": "unprompted-code",
+      "sha256": "695f60f85662e99f605cd923a62bcf5e6984eeb60f4cc1f843cd4953b3c29836",
+      "matchesPinned": true
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "sha256": "39a82568d06b2555ad248afa7dfd035ed991c5d8bd23ae53460bf955da3af967",
+      "matchesPinned": true
+    },
+    {
+      "name": "react-native-reusables",
+      "sha256": "b6376f3e81f7d329a83d1453cd68b800cf974c82536a065a251a57e974189790",
+      "matchesPinned": true
+    }
+  ]
+}

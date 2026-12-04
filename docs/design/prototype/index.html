@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>عطاء | نموذج P2</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <a class="skip" href="#screen">انتقل إلى شاشة التطبيق</a>
+  <header class="lab-header">
+    <div><strong>عطاء</strong><span>مختبر التصميم / P2</span></div>
+    <p>نموذج اصطناعي للمراجعة · لا تُدخل بيانات حقيقية · لا تحويل أو رفع لخدمة</p>
+  </header>
+  <div class="workbench">
+    <aside class="lab-panel" aria-label="أدوات مراجعة التصميم">
+      <h1>رحلات عطاء</h1>
+      <p>اختر الشاشة، ثم جرّب الرحلة داخل الهاتف.</p>
+      <label for="app-choice">التطبيق</label>
+      <select id="app-choice"><option value="donor">المتبرع</option><option value="admin">الإدارة</option></select>
+      <label for="role-choice">دور الإدارة للمحاكاة</label>
+      <select id="role-choice">
+        <option value="platform_manager">مدير المنصة</option><option value="campaign_manager">مدير حملات</option>
+        <option value="financial_reviewer">مراجع مالي</option><option value="report_reader">قارئ تقارير</option>
+      </select>
+      <label for="state-choice">حالة التجربة</label>
+      <select id="state-choice">
+        <option value="ready">الوضع العادي</option><option value="loading">تحميل</option><option value="empty">لا بيانات</option>
+        <option value="error">فشل الطلب</option><option value="offline">انقطاع الشبكة</option><option value="expired">انتهاء التفويض</option>
+        <option value="conflict">تعارض / تغير الحالة</option><option value="forbidden">سحب الصلاحية</option>
+      </select>
+      <label for="donation-status">نتيجة متابعة الضيف للمحاكاة</label>
+      <select id="donation-status">
+        <option value="awaiting_receipt">بانتظار الإيصال</option><option value="under_review">قيد المراجعة</option>
+        <option value="approved">مقبول</option><option value="rejected">صورة مرفوضة تحتاج تصحيحاً</option><option value="cancelled">ملغي قبل الإرسال</option>
+      </select>
+      <label class="choice"><input id="large-text" type="checkbox"> نص كبير 200%</label>
+      <nav id="screen-links" aria-label="شاشات النموذج"></nav>
+      <button type="button" id="reset">إعادة بيانات التجربة</button>
+    </aside>
+    <div class="phone-area">
+      <div class="phone">
+        <header class="app-header">
+          <a href="#donor/home" id="brand-link" aria-label="عطاء، الصفحة الرئيسية"><img src="../../../02_التصميم_والهوية/atta_app_icon.jpg" width="48" height="48" alt=""><strong>عطاء</strong></a>
+          <span id="app-label">المتبرع</span>
+        </header>
+        <main id="screen" tabindex="-1" aria-labelledby="screen-title"></main>
+        <nav id="bottom-nav" class="bottom-nav" aria-label="التنقل الرئيسي"></nav>
+      </div>
+      <p class="frame-caption">إطار مراجعة لواجهة Android · البيانات والأحداث تمثيلية</p>
+    </div>
+    <aside class="review-notes" aria-label="ملاحظات الشاشة">
+      <span class="eyebrow">مرجع المراجعة</span>
+      <h2 id="note-title">رحلة المتبرع</h2>
+      <p id="note-copy"></p>
+      <dl><dt>الشاشة</dt><dd id="note-id"></dd><dt>سيناريوهات القبول</dt><dd id="note-ac"></dd></dl>
+      <p>تغيير الدور هنا يراجع ظهور الواجهة فقط. صلاحيات الخادم والمال وTalkBack لم تنفذ في النموذج.</p>
+      <a href="../SCREEN_SPEC.md">مواصفات الشاشات</a>
+      <a href="../USABILITY_TEST.md">مهام اختبار الاستخدام</a>
+    </aside>
+  </div>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <script type="module" src="prototype.js"></script>
+</body>
+</html>
