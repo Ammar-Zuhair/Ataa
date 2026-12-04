@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-04",
+  "installMethod": "Codex skill-installer install-skill-from-github.py at pinned commits",
+  "scope": "Nine local agent skills; no app components, hooks, MCP servers, or global npm CLIs installed",
+  "installed": [
+    {
+      "name": "unprompted",
+      "repo": "mocasus/unprompted",
+      "commit": "10cd9540403f389b618d216432f633f147726147",
+      "entrypoint": "C:\\Users\\amar7\\.codex\\skills\\unprompted\\SKILL.md",
+      "entrypointSha256": "2a12ccd15d43c5ffed41dead34b0b6250d0fb08fe20ca512684f6c89719ad422",
+      "fileCount": 9,
+      "bytes": 74887,
+      "frontmatterPresent": true
+    },
+    {
+      "name": "unprompted-direction",
+      "repo": "mocasus/unprompted",
+      "commit": "10cd9540403f389b618d216432f633f147726147",
+      "entrypoint": "C:\\Users\\amar7\\.codex\\skills\\unprompted-direction\\SKILL.md",
+      "entrypointSha256": "38ce1192cddcbc8b9321f05dede0501e111d8d44101584448a3ec8e310e3a0db",
+      "fileCount": 2,
+      "bytes": 26244,
+      "frontmatterPresent": true
+    },
+    {
+      "name": "unprompted-ui",
+      "repo": "mocasus/unprompted",
+      "commit": "10cd9540403f389b618d216432f633f147726147",
+      "entrypoint": "C:\\Users\\amar7\\.codex\\skills\\unprompted-ui\\SKILL.md",
+      "entrypointSha256": "602eada936c582f6d2fa34870dc153eda999621825298254d377e63b5a2c9473",
+      "fileCount": 1,
+      "bytes": 7296,
+      "frontmatterPresent": true
+    },
+    {
+      "name": "unprompted-mobile",
+      "repo": "mocasus/unprompted",
+      "commit": "10cd9540403f389b618d216432f633f147726147",
+      "entrypoint": "C:\\Users\\amar7\\.codex\\skills\\unprompted-mobile\\SKILL.md",
+      "entrypointSha256": "f34051ff31ac75c508341f2cbae4d07866e19c79e9737adb78ca6a1e6ce95e03",
+      "fileCount": 1,
+      "bytes": 3031,
+      "frontmatterPresent": true
+    },
+    {
+      "name": "unprompted-a11y",
+      "repo": "mocasus/unprompted",
+      "commit": "10cd9540403f389b618d216432f633f147726147",
+      "entrypoint": "C:\\Users\\amar7\\.codex\\skills\\unprompted-a11y\\SKILL.md",
+      "entrypointSha256": "060cffb4f3664952f466a1b363998fd8d5d50c264f63df738a159293dfb9ea61",
+      "fileCount": 2,
+      "bytes": 11822,
+      "frontmatterPresent": true
+    },
+    {
+      "name": "unprompted-copywriting",
+      "repo": "mocasus/unprompted",
+      "commit": "10cd9540403f389b618d216432f633f147726147",
+      "entrypoint": "C:\\Users\\amar7\\.codex\\skills\\unprompted-copywriting\\SKILL.md",
+      "entrypointSha256": "bdcaa9807478fafb6c9fa9c9fe96d53d0e2eefe6d49b449959fde0730d8fefd6",
+      "fileCount": 1,
+      "bytes": 3865,
+      "frontmatterPresent": true
+    },
+    {
+      "name": "unprompted-code",
+      "repo": "mocasus/unprompted",
+      "commit": "10cd9540403f389b618d216432f633f147726147",
+      "entrypoint": "C:\\Users\\amar7\\.codex\\skills\\unprompted-code\\SKILL.md",
+      "entrypointSha256": "695f60f85662e99f605cd923a62bcf5e6984eeb60f4cc1f843cd4953b3c29836",
+      "fileCount": 1,
+      "bytes": 2904,
+      "frontmatterPresent": true
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "eceaaca451febd5d6928f7edde90809ad20d7831",
+      "entrypoint": "C:\\Users\\amar7\\.codex\\skills\\ui-ux-pro-max\\SKILL.md",
+      "entrypointSha256": "39a82568d06b2555ad248afa7dfd035ed991c5d8bd23ae53460bf955da3af967",
+      "fileCount": 87,
+      "bytes": 3805328,
+      "frontmatterPresent": true
+    },
+    {
+      "name": "react-native-reusables",
+      "repo": "hairyf/skills",
+      "commit": "ffa1f904012f48f5bdf34ebb692daa09c778d47f",
+      "entrypoint": "C:\\Users\\amar7\\.codex\\skills\\react-native-reusables\\SKILL.md",
+      "entrypointSha256": "b6376f3e81f7d329a83d1453cd68b800cf974c82536a065a251a57e974189790",
+      "fileCount": 13,
+      "bytes": 28062,
+      "frontmatterPresent": true
+    }
+  ],
+  "brokenEntrypointReferenceLinks": [],
+  "missingRequiredSupportFiles": [],
+  "smokeEvidence": {
+    "uiUxDesignSystemTool": "ran successfully; initial General/LTR SaaS recommendation rejected as unsuitable, not persisted",
+    "rtlProductSearch": {
+      "query": "charity fundraising",
+      "domain": "product",
+      "result": "Non-profit/Charity",
+      "rtl_level": "full"
+    },
+    "arabicTypographySearch": {
+      "query": "Arabic",
+      "result": "Arabic Elegant",
+      "heading": "Noto Naskh Arabic",
+      "body": "Noto Sans Arabic"
+    },
+    "reactNativeSearch": {
+      "query": "accessibility touch targets",
+      "results": [
+        "hitSlop",
+        "Pressable",
+        "accessibilityRole"
+      ]
+    },
+    "slopAuditHelp": "help output verified; no application audit performed",
+    "contrastCLI": {
+      "foreground": "#FFFFFF",
+      "background": "#166534",
+      "ratio": 7.13,
+      "exitCode": 0
+    }
+  },
+  "checksPass": true
+}

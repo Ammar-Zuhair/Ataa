@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-04",
+  "tool": "installed unprompted-a11y contrast-check.mjs evaluatePair",
+  "scope": "Static DESIGN.md token pairs only; native screens, composited overlays, and states not tested",
+  "pairs": [
+    {
+      "role": "--fg-primary on --bg-canvas",
+      "fg": "#132A20",
+      "bg": "#F5F8F6",
+      "ratio": 14.23,
+      "threshold": 7,
+      "pass": true
+    },
+    {
+      "role": "--fg-secondary on --bg-canvas",
+      "fg": "#40574B",
+      "bg": "#F5F8F6",
+      "ratio": 7.32,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "role": "--fg-muted on --bg-canvas",
+      "fg": "#52675A",
+      "bg": "#F5F8F6",
+      "ratio": 5.7,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "role": "--border-control on --bg-canvas",
+      "fg": "#6B8073",
+      "bg": "#F5F8F6",
+      "ratio": 3.96,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "role": "--fg-primary on --bg-surface",
+      "fg": "#132A20",
+      "bg": "#FFFFFF",
+      "ratio": 15.22,
+      "threshold": 7,
+      "pass": true
+    },
+    {
+      "role": "--fg-secondary on --bg-surface",
+      "fg": "#40574B",
+      "bg": "#FFFFFF",
+      "ratio": 7.83,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "role": "--fg-muted on --bg-surface",
+      "fg": "#52675A",
+      "bg": "#FFFFFF",
+      "ratio": 6.09,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "role": "--border-control on --bg-surface",
+      "fg": "#6B8073",
+      "bg": "#FFFFFF",
+      "ratio": 4.23,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "role": "--fg-primary on --bg-subtle",
+      "fg": "#132A20",
+      "bg": "#EAF2ED",
+      "ratio": 13.35,
+      "threshold": 7,
+      "pass": true
+    },
+    {
+      "role": "--fg-secondary on --bg-subtle",
+      "fg": "#40574B",
+      "bg": "#EAF2ED",
+      "ratio": 6.87,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "role": "--fg-muted on --bg-subtle",
+      "fg": "#52675A",
+      "bg": "#EAF2ED",
+      "ratio": 5.35,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "role": "--border-control on --bg-subtle",
+      "fg": "#6B8073",
+      "bg": "#EAF2ED",
+      "ratio": 3.71,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "role": "--accent-fg on --accent",
+      "fg": "#FFFFFF",
+      "bg": "#166534",
+      "ratio": 7.13,
+      "threshold": 4.5,
+      "pass": true
+    }
+  ],
+  "checksPass": true
+}
