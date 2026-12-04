@@ -1,7 +1,7 @@
 # Working on ATAA
 
 - Read `docs/PROJECT_MASTER_PLAN.md`, `docs/PROGRESS.md`, the latest `docs/CHANGELOG.md`, and `docs/ARCHITECTURE_DECISIONS.md` before resuming. Inspect the actual files; distinguish plans from implemented behavior.
-- Work one phase at a time. The current scope is product decisions, documentation, and design skill setup. Do not build all applications or claim runtime checks during a documentation task.
+- Work one phase at a time. P2 is design and synthetic prototyping only. Do not start P3 or claim product/runtime checks from a browser prototype.
 - Keep Arabic, RTL, Android, YER, separate donor/admin apps, NestJS, PostgreSQL/Supabase, and the backend as the only financial authority.
 - Count late transfers and surplus in the original campaign after authorized receipt review. Only the platform manager may reverse entries or reopen campaigns; neither action edits or deletes financial history.
 - Financial review uses private receipt images. Public campaign execution proof uses separately reviewed photos and videos. Never publish donor receipts as execution evidence.

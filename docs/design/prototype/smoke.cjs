@@ -1,0 +1,84 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const {join}=require('node:path');
+const {chromium}=require('playwright');
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']});
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    const crashes=[], remote=[];
+    page.on('pageerror',e=>crashes.push(e.message));
+    page.on('request',r=>{if(/^https?:/.test(r.url()))remote.push(r.url());});
+    await page.goto(pathToFileURL(join(__dirname,'index.html')).href);
+    const ui=page.locator('main');
+    const btn=(name)=>ui.getByRole('button',{name,exact:true});
+    const click=(action,id)=>ui.locator(`[data-action="${action}"]${id?`[data-id="${id}"]`:''}`).click();
+    const switchMode=(mode)=>page.locator(`.modes [data-action="${mode}"]`).click();
+    const has=async(re)=>assert.match(await ui.innerText(),re);
+    const role=async(value)=>ui.locator('#role').selectOption(value);
+    const decision=async(value,reason,match=true)=>{
+      await ui.locator('#review-reason').fill(reason);
+      if(match)await ui.locator('[name=matched]').check();
+      await ui.locator(`[value=${value}]`).click();
+    };
+    const verify=async()=>{await ui.locator('#manager-reason').fill('سبب اختبار مصطنع');await ui.locator('[name=verify]').check();await ui.locator('[type=submit]').click();};
+    await ui.getByRole('heading',{name:'الحالات'}).waitFor();
+    assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
+    assert.equal(await page.locator('.studio-brand img').evaluate(e=>e.naturalWidth>0),true);
+    await page.screenshot({path:'/tmp/ataa-donor.png',fullPage:true});
+    await page.locator('[data-action=intro]').click();
+    assert.equal(await page.locator('#intro').evaluate(e=>e.open),true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#intro').evaluate(e=>e.open),false);
+    assert.equal(await page.locator('[data-action=intro]').evaluate(e=>e===document.activeElement),true);
+    await click('otp');await has(/غير متاح حالياً/);await switchMode('donor');
+    await click('details','health');assert.equal(await btn('متابعة كضيف').count(),0);await switchMode('donor');
+    await click('details','water');await click('start');const amount=ui.locator('#gift-amount');
+    await amount.fill('٢.٥');await btn('متابعة إلى تعليمات التحويل').click();await has(/أدخل مبلغاً صحيحاً/);
+    await amount.fill('١٥٠٠٠');
+    await page.locator('#scenario').selectOption('offline');await btn('متابعة إلى تعليمات التحويل').click();await has(/لم تُحفظ العملية/);
+    await page.locator('#scenario').selectOption('error');await click('retry');assert.equal(await amount.inputValue(),'١٥٠٠٠');
+    for(const scene of ['loading','empty']){await page.locator('#scenario').selectOption(scene);await click('retry');assert.equal(await amount.inputValue(),'١٥٠٠٠');}
+    await btn('متابعة إلى تعليمات التحويل').click();await has(/DEMO-02/);await click('receipt');await btn('إرسال للمراجعة التجريبية').click();
+    await has(/قيد المراجعة/);
+    await switchMode('admin');await click('review-item','DEMO-02');await page.screenshot({path:'/tmp/ataa-admin.png',fullPage:true});
+    await decision('approve','اختبار منع الاعتماد',false);await has(/أكّد مطابقة/);
+    await decision('reject','الصورة التجريبية غير واضحة',false);
+    await switchMode('donor');await click('my');assert.equal(await ui.getByText('DEMO-01').count(),0);await click('track','DEMO-02');await has(/غير واضحة/);
+    await click('receipt');await btn('إرسال للمراجعة التجريبية').click();await has(/DEMO-02/);
+    await switchMode('admin');await click('review-item','DEMO-02');await decision('hold','مرجع يحتاج مراجعة المدير',false);
+    assert.equal(await ui.locator('[data-id="DEMO-02"]').count(),0);
+    await role('manager');await click('review-item','DEMO-02');await decision('approve','مطابقة العرض');
+    await switchMode('donor');await click('details','water');await has(/١٠٥٬٠٠٠/);await has(/٥٬٠٠٠/);await has(/لا يوجد توثيق تنفيذ/);
+    await switchMode('admin');await role('campaigns');await click('admin-case','water');assert.equal(await ui.locator('[data-action=reverse]').count(),0);
+    await switchMode('admin');await role('manager');await click('admin-case','water');await click('reverse','DEMO-02');await verify();await has(/٩٠٬٠٠٠/);await has(/مغلقة/);
+    assert.equal(await ui.locator('[data-action=reverse]').count(),0);
+    await click('reopen');await verify();await has(/تستقبل التبرعات/);
+    await switchMode('donor');await click('details','school');await click('late');assert.equal(await ui.locator('#gift-method').count(),0);
+    await btn('متابعة لإرفاق الإثبات').click();await btn('إرسال للمراجعة التجريبية').click();await has(/DEMO-03/);
+    await switchMode('admin');await click('review-item','DEMO-03');await decision('approve','إثبات تحويل سابق');
+    await switchMode('donor');await click('details','school');await has(/١٣٥٬٠٠٠/);await has(/٣٥٬٠٠٠/);await has(/مغلقة/);
+    await switchMode('admin');await role('campaigns');await click('admin-case','school');await click('proof');
+    await ui.locator('[name=video]').uncheck();await btn('حفظ مسودة خاصة').click();assert.equal(await ui.locator('[data-action=publish]').count(),0);
+    await switchMode('donor');await click('details','school');await has(/لا يوجد توثيق تنفيذ/);
+    await switchMode('admin');await role('manager');await click('admin-case','school');await click('publish');
+    await btn('نشر الإثبات التجريبي').click();await has(/أضف صورة وفيديو/);
+    await page.locator('.back').click();await click('proof');await ui.locator('[name=video]').check();await btn('حفظ مسودة خاصة').click();
+    await click('publish');await ui.locator('[name=rights]').check();await btn('نشر الإثبات التجريبي').click();
+    await switchMode('donor');await click('details','school');await has(/تم توثيق التنفيذ/);await click('proof-video');
+    assert.equal(await ui.locator('video').evaluate(el=>!el.autoplay),true);
+    await ui.locator('video').evaluate(el=>el.play());await ui.locator('video').evaluate(el=>el.pause());
+    for(const width of [320,390,1024]){
+      await page.setViewportSize({width,height:800});await switchMode('donor');
+      const metrics=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth,short:[...document.querySelectorAll('button')].filter(x=>x.getBoundingClientRect().height>0&&x.getBoundingClientRect().height<48).length}));
+      assert.equal(metrics.short,0);assert.ok(metrics.scroll<=metrics.viewport);
+    }
+    await page.setViewportSize({width:320,height:800});
+    await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).fontSize),'32px');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    assert.deepEqual(crashes,[]);assert.deepEqual(remote,[]);
+    console.log('PASS: donor, late transfer, rejection/resubmission, escalation, approval, independent reversal/reopen, manager proof, OTP unavailable, weak network, focus, 3 widths, enlarged text, no network.');
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

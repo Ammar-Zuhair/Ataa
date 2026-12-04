@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>عطاء | النموذج التفاعلي P2</title>
+<link rel="stylesheet" href="prototype.css">
+<script defer src="prototype.js"></script>
+</head>
+<body>
+<a class="skip" href="#screen">تجاوز إلى الشاشة</a>
+<div class="workbench">
+  <aside class="studio" aria-label="أدوات النموذج">
+    <div class="studio-brand"><img src="../../../02_التصميم_والهوية/atta_app_icon.jpg" alt="" width="52" height="52"><div><strong>عطاء</strong><span>مختبر تجربة الاستخدام</span></div></div>
+    <p class="kicker">مرحلة P2 · نموذج غير تشغيلي</p>
+    <h1>جرّب مسار التبرع والمراجعة</h1>
+    <p>تنقّل بين التطبيقين لترى كيف ينتقل الإيصال من الضيف إلى المراجع. كل الحالات والمبالغ والأدلة مصطنعة.</p>
+    <nav class="modes" aria-label="اختيار التطبيق"><button type="button" data-action="donor" aria-pressed="true">المتبرع</button><button type="button" data-action="admin" aria-pressed="false">الإدارة</button></nav>
+    <div class="lab">
+      <label for="scenario">حالة الواجهة</label>
+      <select id="scenario"><option value="normal">عادية</option><option value="loading">تحميل</option><option value="empty">لا نتائج</option><option value="error">تعذّر التحميل</option><option value="offline">اتصال ضعيف</option></select>
+      <button class="plain" type="button" data-action="intro">معاينة المقدمة الأصلية</button>
+      <button class="plain" type="button" data-action="reset">إعادة ضبط التجربة</button>
+    </div>
+    <p class="note">لا تحويلات أو رفع ملفات أو دخول حقيقي. تزول تغييرات العرض عند إغلاق الصفحة.</p>
+  </aside>
+  <section class="phone" aria-label="معاينة شاشة الهاتف">
+    <header class="appbar"><span id="appname">عطاء</span><button type="button" class="plain back" data-action="back" hidden>رجوع ←</button></header>
+    <p class="banner">عرض تجريبي · لا تستخدم بيانات حقيقية</p>
+    <main id="screen" tabindex="-1"></main>
+    <div id="live" class="sr" role="status" aria-atomic="true"></div>
+  </section>
+</div>
+<dialog id="intro" aria-labelledby="intro-title"><h2 id="intro-title">مقدمة عطاء الأصلية</h2><p>تشغيل اختياري. لا تبدأ تلقائيًا ولا تمنع الدخول.</p><video controls playsinline preload="none" src="../../../02_التصميم_والهوية/ataa_intro.mp4"></video><button type="button" class="primary" data-action="intro-close">تخطّي المقدمة</button></dialog>
+</body></html>
