@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-04",
+  "scope": "P2 browser prototype, not Android/API/DB/security validation",
+  "browser": "system Chromium, headless, reduced motion",
+  "checks": [
+    {
+      "check": "Guest amount boundaries, Arabic digits, identity validation, offline retention and stable reference",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Receipt PDF/oversize metadata rejected, send gated, review has no cancel or financial success",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Rejected receipt corrected under same reference; cancelled request cannot submit receipt",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Closed campaign prevents new donation; late flow has no payment instructions; OTP unavailable",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Reviewer sees private receipt, must match fields/reason, cannot approve twice or perform manager actions",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Manager reversal requires reason/reauth, preserves linked original, changes only synthetic fixture once",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Execution proof needs photo/video/rights/reauth; withdrawal removes public documented claim",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Reopening is separate from reversal, requires future end/reason/reauth",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Campaign/report roles cannot inspect receipts or reverse; report reader has no default export",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Pause stops new donations; archive hides discovery; published financial edit previews no reopen; account version can be suspended",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "175 route/layout checks: no page overflow, 48px targets, persistent labels; includes 200% text and landscape",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "175 screen/state combinations rendered; expired/forbidden states expose no private receipt",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "Keyboard tab reaches form control with visible focus indicator",
+      "status": "passed",
+      "scope": "browser prototype only"
+    },
+    {
+      "check": "No browser runtime errors; local review server denies Git files",
+      "status": "passed",
+      "scope": "browser prototype only"
+    }
+  ],
+  "runtimeErrors": [],
+  "nativeAndroid": "not_run",
+  "humanUsability": "not_run",
+  "ownerApproval": "pending",
+  "checksPass": true
+}

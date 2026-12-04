@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "campaigns": [
+    {"id":"water","number":"01","title":"مياه أقرب لقرية في تعز","location":"تعز · حالة مصطنعة","story":"نموذج لحالة تأهيل نقطة مياه تخدم قرية. يشرح الوصف احتياج الحالة وخطوات تنفيذها، وتظهر المواد المعتمدة عندما تتوفر حقوق عرضها.","target":"1000000","confirmed":"640000","remaining":"360000","surplus":"0","funding":"published","fulfillment":"not_reported","count":18},
+    {"id":"care","number":"02","title":"استكمال علاج حالة في إب","location":"إب · حالة مصطنعة","story":"مثال يوضح اكتمال التمويل مع فائض مخصص للحالة نفسها. لم ينشر توثيق تنفيذ بعد، لذلك لا تدعي الواجهة أن العلاج نُفذ.","target":"100000","confirmed":"120000","remaining":"0","surplus":"20000","funding":"completed","fulfillment":"not_reported","count":6},
+    {"id":"school","number":"03","title":"تجهيز مساحة تعليمية في الحديدة","location":"الحديدة · حالة مصطنعة","story":"مثال لحالة مغلقة لها تحديث تنفيذ منشور. تمثل أماكن الصور والفيديو مواد الإثبات المطلوبة، ولا تمثل تنفيذ مشروع حقيقي.","target":"500000","confirmed":"500000","remaining":"0","surplus":"0","funding":"completed","fulfillment":"documented","count":12},
+    {"id":"closed","number":"04","title":"حالة مغلقة بعد تصحيح مالي","location":"صنعاء · حالة مصطنعة","story":"انخفض الصافي بعد عكس معتمد في المثال. تبقى الحالة مغلقة حتى إعادة فتح مستقلة من مدير المنصة.","target":"100000","confirmed":"90000","remaining":"10000","surplus":"0","funding":"completed","fulfillment":"not_reported","count":4}
+  ],
+  "review": {"reference":"DEMO-R7K4","amount":"30000","campaign":"care","method":"بنك تجريبي","beneficiary":"مستفيد تجريبي","identifier":"DEMO-NOT-AN-ACCOUNT","reportedDate":"2026-12-03","source":"بلاغ تحويل سابق","receiptVersion":1},
+  "reviewResults": {"approved":{"confirmed":"150000","remaining":"0","surplus":"50000"},"reversed":{"confirmed":"120000","remaining":"0","surplus":"20000"}}
+}

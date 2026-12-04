@@ -53,3 +53,11 @@
 - فاحص التباين قاس الأبيض على #166534 بنسبة 7.13:1؛ ثم قيس 13 زوجاً من القيم المقروءة مباشرة من DESIGN.md، واجتازت كلها الحد الخاص بوظيفتها (نص رئيسي 7، بقية نصوص 4.5، حدود تحكم 3). دليل القياس `docs/review/design-contrast.json`؛ لا يثبت ذلك التباين فوق صور أو طبقات شفافة أو حالات تفاعل لم تصمم بعد.
 
 لم توجد شاشة Native أو build أو UI tests أو فحص TalkBack يمكن تشغيله في نطاق هذه المهمة. تثبيت المهارات لا يكمل P2 تلقائياً.
+
+## استعادة Cloud Linux في P2 — 2026-12-04
+
+هذه الآلة تختلف عن جهاز Windows السابق. استعيدت المستودعات الثلاثة عند commits الجدول نفسه، ونسخت مجلدات المهارات التسع مع مراجعها إلى `/workspace/ataa-design-skills/` خارج المشروع. لم يوجد skill-installer النظامي هنا، لذلك استخدمت checkouts محددة ثم نسخ المجلدات بدلاً منه؛ لا تحميل مهارات أخرى أو تحديث main أو تبعيات تطبيق. [الدليل الجديد](../review/p2/skills-restored.json) يثبت تطابق 9/9 بصمات SKILL.md مع manifest السابق.
+
+قرئت Unprompted وفروعه الستة وUI/UX Pro Max وRNR، ومراجع النماذج/overlays وقائمة تسليم Native. بحث charity fundraising أعاد Non-profit/Charity مع rtl_level=full؛ بحث react-native أعاد Pressable/hitSlop/accessibilityRole؛ بحث error summary validation أعاد ملخص خطأ قابل للتركيز وحفظ المدخلات. طبقت النتائج المناسبة دون توليد اتجاه جديد يخالف DESIGN. لا يفترض إصدار RN الوارد في كتالوج البحث إصداراً مثبتاً للمشروع.
+
+روجعت وثيقة Input الرسمية من reactnativereusables.com؛ لا مكونات runtime نُسخت. استعمل slop-audit.mjs على HTML/CSS/JS، وcontrast-check.mjs على tokens.css، مع فحص جميع الأزواج الدلالية مستقلاً بدليل P2. درجة CLI لا تثبت جودة Native، وفحوص Android وTalkBack والحقوق والاستخدام البشري لم تُجرَ.

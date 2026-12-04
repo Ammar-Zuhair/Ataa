@@ -1,0 +1,306 @@
+{
+  "base": "732a57a",
+  "scope": "baseline source inventory; binary media preserved, logo visually inspected, video existing contact sheet reviewed",
+  "files": [
+    {
+      "path": ".unpromptedrc.json",
+      "bytes": 23,
+      "sha256": "e02517431883b944262909a6e6005b9471bb6ce588d6eac63cbde1c3999293df",
+      "kind": "text"
+    },
+    {
+      "path": "01_الوثائق/01_الرؤية_والنطاق.md",
+      "bytes": 3453,
+      "sha256": "2b691f48f5d04ed652acf880c0e08f903bb9bff5e540e935f6eeab6d126b026e",
+      "kind": "text"
+    },
+    {
+      "path": "01_الوثائق/02_المتطلبات_الوظيفية.md",
+      "bytes": 3493,
+      "sha256": "123be9e02ea03d7e4ebb968771bc45b6f743cbf8285fe3326987b7865d1e3b86",
+      "kind": "text"
+    },
+    {
+      "path": "01_الوثائق/03_تدفق_العمليات.md",
+      "bytes": 2756,
+      "sha256": "5c0c94b55a474020559a8602b4a3c75a3761c604859b1a305a6c1e50748b76cd",
+      "kind": "text"
+    },
+    {
+      "path": "01_الوثائق/04_خارطة_الطريق_والمراحل.md",
+      "bytes": 3471,
+      "sha256": "05cbe87acc29e93e15a4a37fe391b6676be3cfb990a55c45efa7566daf9d9afc",
+      "kind": "text"
+    },
+    {
+      "path": "01_الوثائق/05_المخاطر_والامتثال_في_اليمن.md",
+      "bytes": 4287,
+      "sha256": "bdf95f0310a11b86a612a4a88296bc99097e50465f34a4afc2aa4cb0f88e38cc",
+      "kind": "text"
+    },
+    {
+      "path": "02_التصميم_والهوية/README_الهوية.md",
+      "bytes": 1416,
+      "sha256": "3770f41af4c24406a495e1b915536f8d51f7b0e88f52179ec53b865f0b786947",
+      "kind": "text"
+    },
+    {
+      "path": "02_التصميم_والهوية/ataa_intro.mp4",
+      "bytes": 1190820,
+      "sha256": "81c16c53da22818b56f88a1bdff469e7e26dacd87e2b92f730e6e383f9e9ef0a",
+      "kind": "binary"
+    },
+    {
+      "path": "02_التصميم_والهوية/atta_app_icon.jpg",
+      "bytes": 181130,
+      "sha256": "eb3a1e8590ad30ce7259d357ba2aefb30a1f56f3795a18c0471af2e78b3d135f",
+      "kind": "binary"
+    },
+    {
+      "path": "03_قاعدة_البيانات/schema_initial.sql",
+      "bytes": 5424,
+      "sha256": "317ebad67c243a20953260105458adb366cf58b34233202b891e7964efe5af8b",
+      "kind": "text"
+    },
+    {
+      "path": "04_التنفيذ_والتقنية/01_المعمارية_المقترحة.md",
+      "bytes": 2220,
+      "sha256": "43bb2d08d5621b8df24f931d5a954b0b002da862c18425ea979b8bbe3219ef69",
+      "kind": "text"
+    },
+    {
+      "path": "04_التنفيذ_والتقنية/02_نموذج_API.md",
+      "bytes": 1644,
+      "sha256": "2f46db02f9c49df66ff028939e5f922937d4c3da9594465e7e21d36cfce5ca0e",
+      "kind": "text"
+    },
+    {
+      "path": "04_التنفيذ_والتقنية/03_تعليمات_وكلاء_البرمجة.md",
+      "bytes": 1755,
+      "sha256": "eee0752485ed31039f5f5c73bebf207571efae94e6226591eb8b984bd76d55fc",
+      "kind": "text"
+    },
+    {
+      "path": "04_التنفيذ_والتقنية/ADR-001-tech-stack.md",
+      "bytes": 1039,
+      "sha256": "d809af2976f4c80f733839f5248e41bb0c34809f4c22a7e62585e78849a40236",
+      "kind": "text"
+    },
+    {
+      "path": "05_الاختبارات_والتشغيل/01_معايير_القبول.md",
+      "bytes": 1887,
+      "sha256": "515272663485110aa51f7cd1763f6590899602165bf1578a38a8847a4f8fb89a",
+      "kind": "text"
+    },
+    {
+      "path": "05_الاختبارات_والتشغيل/02_قائمة_ما_قبل_الإطلاق.md",
+      "bytes": 1017,
+      "sha256": "96ccfe5cd8a4264179f819593836d11e556acb8ddef6c5056f6b71a9764d5835",
+      "kind": "text"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3216,
+      "sha256": "36693ac82df1d260c11e47c11c243c94bd8a247e0858c43a39a96d9d0ce98b7f",
+      "kind": "text"
+    },
+    {
+      "path": "ARCHITECTURE_DECISIONS.md",
+      "bytes": 228,
+      "sha256": "140be66bd0c9892c96efe9edb4c73598c4562e1271ffedb3cfee173b6584d9dd",
+      "kind": "text"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 8626,
+      "sha256": "4925b3d0bce55d2dbd05654be7438ba721ee55335298e50d696296c3ebce9e24",
+      "kind": "text"
+    },
+    {
+      "path": "PROGRESS.md",
+      "bytes": 143,
+      "sha256": "e8e7535c1430392a2076d73b4c2044c1ac94d0fe2a18951d824050311232e0a4",
+      "kind": "text"
+    },
+    {
+      "path": "PROJECT_MASTER_PLAN.md",
+      "bytes": 247,
+      "sha256": "d12a16a477faa5b6b963c6e3525ceea3eda7ae5165410d4929303c1e6eff8195",
+      "kind": "text"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4573,
+      "sha256": "4de53bfa407fc902cd111b7287b49b1e277c9dac23386a3ba6d439d9f2f1d936",
+      "kind": "text"
+    },
+    {
+      "path": "docs/ACCEPTANCE_SCENARIOS.md",
+      "bytes": 14266,
+      "sha256": "333996a90b3a2bd881bd26073b12a6e9d6b812decbc78cf6619cf3bce7a5ea67",
+      "kind": "text"
+    },
+    {
+      "path": "docs/API_SPECIFICATION.md",
+      "bytes": 13700,
+      "sha256": "b482fdcc7c171fae8c580847ec61d7ddcf4d93d33e30b511aeedfae7d9b5e425",
+      "kind": "text"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 11327,
+      "sha256": "f2ee750d1f130d26e85237a8eae0be0eec18bdd32cb56f2aa8e77f7c767ffbd8",
+      "kind": "text"
+    },
+    {
+      "path": "docs/ARCHITECTURE_DECISIONS.md",
+      "bytes": 24013,
+      "sha256": "2148659cf4f8b161b8b08f2e7ea937246a2c81b2050d3805ead20ec902e86cb7",
+      "kind": "text"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "bytes": 5765,
+      "sha256": "49b3a60e7e9de37e8eb0c6c3928237fb27fee5daccce8d80e766c205d5770258",
+      "kind": "text"
+    },
+    {
+      "path": "docs/CODING_STANDARDS.md",
+      "bytes": 4890,
+      "sha256": "a6f805c8f2869a540ce78f778c6dbf0c6662ed211de6f877f73afea50991d1d6",
+      "kind": "text"
+    },
+    {
+      "path": "docs/DATABASE_SCHEMA.md",
+      "bytes": 15545,
+      "sha256": "76ddead89311d2a6d43f3081d7cb986f3cfcaf1be6d9a1b9a162d502780b0191",
+      "kind": "text"
+    },
+    {
+      "path": "docs/DEVELOPMENT_WORKFLOW.md",
+      "bytes": 5970,
+      "sha256": "e386828651f3d57fee83064afb45d9b0de2937fa92926f2aa7980287a04510eb",
+      "kind": "text"
+    },
+    {
+      "path": "docs/KNOWN_ISSUES.md",
+      "bytes": 6584,
+      "sha256": "00c2635eeb4ddb607334b4e603f33af412985508f6c9a45bc823bb6dbc8e0a39",
+      "kind": "text"
+    },
+    {
+      "path": "docs/OPERATING_POLICIES.md",
+      "bytes": 14627,
+      "sha256": "a43d4c406ab02fb9115b5a952a68fb6ef5a655c5f7ab13f31fbe72c5d40ad6a0",
+      "kind": "text"
+    },
+    {
+      "path": "docs/OPERATIONS_READINESS.md",
+      "bytes": 8844,
+      "sha256": "fc8f6aca10606b0a5270749784a49846a3e67f16a38eb905529b6b25f95bd4f5",
+      "kind": "text"
+    },
+    {
+      "path": "docs/P1_REVIEW.md",
+      "bytes": 8891,
+      "sha256": "2a232b118d0ca3b61aa872959509bbeb21b3670dcae8484513916d901b2ae1fa",
+      "kind": "text"
+    },
+    {
+      "path": "docs/PRODUCT_BACKLOG.md",
+      "bytes": 7960,
+      "sha256": "45f05ffe5b4115be3b3900fe24d4f28b2ff665d77c850c0561a8c2c02eca0b74",
+      "kind": "text"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "bytes": 15104,
+      "sha256": "c198debbb9ecb5b15130df3d66ba3b07c0288b455277d7bf860269aa002a5970",
+      "kind": "text"
+    },
+    {
+      "path": "docs/PROJECT_MASTER_PLAN.md",
+      "bytes": 14658,
+      "sha256": "a77d87701dca9430951b7b94e31a15397af07d3f1c2b7bb316fb564ab5789da4",
+      "kind": "text"
+    },
+    {
+      "path": "docs/PROJECT_REQUIREMENTS.md",
+      "bytes": 12391,
+      "sha256": "6d99feeff5178765f483e4d2e3b6f8d91fa775e4e61ea6e77a6f6a114fbad635",
+      "kind": "text"
+    },
+    {
+      "path": "docs/PROJECT_REVIEW.md",
+      "bytes": 16018,
+      "sha256": "84b817a985a6c36a1edc4a145848746c3fb2943c142ccd562f78b5553487acc8",
+      "kind": "text"
+    },
+    {
+      "path": "docs/ROLE_PERMISSION_MATRIX.md",
+      "bytes": 7772,
+      "sha256": "f0589d6075166d00e4541bd796a1632d338b2527441c53ec0007fa149bd375e9",
+      "kind": "text"
+    },
+    {
+      "path": "docs/SECURITY_RULES.md",
+      "bytes": 11980,
+      "sha256": "b5b68a1b5be7465fcd6136b50402f92da0181ff254e22eaca962cd2b28867c50",
+      "kind": "text"
+    },
+    {
+      "path": "docs/STATE_TRANSITIONS.md",
+      "bytes": 10024,
+      "sha256": "a8a9d1a01d3591a48e4d222e25760919207c6ade0859dc6925f0a25a2177cd82",
+      "kind": "text"
+    },
+    {
+      "path": "docs/acceptance/financial-examples.json",
+      "bytes": 2927,
+      "sha256": "dc70d9c8ed423479292674389452523783416e65fb0b0368cb36679da93a1237",
+      "kind": "text"
+    },
+    {
+      "path": "docs/design/SKILLS_SETUP.md",
+      "bytes": 8448,
+      "sha256": "4337e1da7d64218a0b0a79a9fbeca75c697c7ed63f3537abe3e4e3ff84eafb95",
+      "kind": "text"
+    },
+    {
+      "path": "docs/review/design-contrast.json",
+      "bytes": 2431,
+      "sha256": "85c9463028ac7222e55258f0a04918ad4bb216b99078ca10679c88eb8f570fa0",
+      "kind": "text"
+    },
+    {
+      "path": "docs/review/intro-contact-sheet.jpg",
+      "bytes": 51223,
+      "sha256": "41d15c1a86825766b33a629345dc97d35b8c0c8c843b189fbee4435b71738915",
+      "kind": "binary"
+    },
+    {
+      "path": "docs/review/p1-product-verification.json",
+      "bytes": 4490,
+      "sha256": "091151da0e524326aae9ba87b969ad31bfd78441a5323f9688cc9cd4dbcab132",
+      "kind": "text"
+    },
+    {
+      "path": "docs/review/skills-verification.json",
+      "bytes": 4812,
+      "sha256": "9f6c3461c402f130aad5c335b4a84a0dabf125d6052f58e6694ce46d90458629",
+      "kind": "text"
+    },
+    {
+      "path": "docs/review/verification-p1.json",
+      "bytes": 1262,
+      "sha256": "6b99a566cd8ec27c2e802916829a2b7581f3b48d59707d38eea8942ae5b2fe88",
+      "kind": "text"
+    },
+    {
+      "path": "docs/review/verification.json",
+      "bytes": 1182,
+      "sha256": "a9f6d2b6ed79d9e4d0e9e4f2741ff15ca0f42f3333a59e18fa183d0dcb666e9c",
+      "kind": "text"
+    }
+  ]
+}
