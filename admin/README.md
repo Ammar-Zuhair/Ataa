@@ -1,8 +1,8 @@
 # عطاء — تطبيق الإدارة
 
-[افتح معاينة الإدارة على Expo Snack](https://snack.expo.dev/pk4bgIZWfJno8r-TSCkZ1) — النسخة المصححة لخطأ تحميل الأصول. نسخة منشورة ثابتة من d2524bd؛ تعديل ملفات GitHub لا يحدثها تلقائياً.
+[افتح معاينة الإدارة على Expo Snack](https://snack.expo.dev/Re6__GdNYOs_ru5fXlLC8) — النسخة الجديدة بالتصميم التعبيري وإصلاح تحميل الأصول. نسخة منشورة ثابتة من 5a6c82a؛ تعديل ملفات GitHub لا يحدثها تلقائياً.
 
-[فتح مباشر في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=pk4bgIZWfJno8r-TSCkZ1) · [QR ثابت دون انتظار جلسة اتصال](../docs/review/expo/snack-admin-qr.svg). أغلق الجلسة القديمة وافتح الرابط الجديد؛ SDK 58 مطلوب.
+[فتح مباشر في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=Re6__GdNYOs_ru5fXlLC8) · [QR ثابت دون انتظار جلسة اتصال](../docs/review/expo/snack-admin-qr.svg). أغلق الجلسة القديمة وافتح الرابط الجديد؛ SDK 58 مطلوب.
 
 تطبيق React Native/Expo مستقل لمعاينة رحلة الموظف والمدير بالعربية وRTL. البيانات والأدوار والاعتماد والعكس والنشر هنا تمثيل في ذاكرة التطبيق. لا مصادقة أو عمليات مالية فعلية، ولا اتصال بطلبات تطبيق العميل أو backend. لا تدخل كلمات مرور أو بيانات أشخاص فعلية.
 

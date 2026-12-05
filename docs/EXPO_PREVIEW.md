@@ -22,6 +22,10 @@ Ataa/
 
 كل تطبيق مسجل مستقلاً بـregisterRootComponent، وله slug وscheme وAndroid package مختلف، ونقطة تشغيل وlockfile وأصول محلية. ليس WebView للنموذج HTML. استعملت مكونات RN الأساسية وفق عقد RNR/الإتاحة، دون نسخ مكونات Tailwind أو افتراض توافق Nativewind/Uniwind قبل تجربتها. Expo Font وImagePicker وClipboard وVideo وsafe-area وحدات متوافقة مع SDK 58 وفق bundledNativeModules والقالب الرسمي؛ لا FCM أو OTP أو Supabase مهيأ.
 
+## إصدار التصميم التعبيري — 2026-12-05
+
+أعيد تصميم التطبيقين ونشرت النسختان من commit `5a6c82a` على main. الروابط في الجدول أدناه تخص المظهر الجديد. [تقرير التصميم واللقطات](EXPRESSIVE_REDESIGN.md) يشرح الألوان والرسوم والمحتوى والحركة المحدودة والإيقاف اليدوي وتقليل حركة النظام؛ لا تغيير في المال أو المصادقة أو استقلال المجلدات. إصلاح URI للأصول وروابط QR الثابتة باقٍ.
+
 ## التشغيل والروابط
 
 التفصيل في [customer/README](../customer/README.md) و[admin/README](../admin/README.md) و[backend/README](../backend/README.md). أمر `pnpm start` داخل كل تطبيق ينتج QR محلياً يمكن فتحه في Expo Go على الشبكة نفسها. `pnpm tunnel` يستخدم نفق Expo الافتراضي ويتطلب حساب Expo؛ لا نضع جلسة أو token في Git.
@@ -30,8 +34,8 @@ Ataa/
 
 | التطبيق | صفحة المعاينة وQR | فتح مباشر من هاتف يحتوي Expo Go |
 |---|---|---|
-| العميل customer | [معاينة العميل](https://snack.expo.dev/yCA9xjCHB8HZCzRHbBM4D) | [افتح العميل في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=yCA9xjCHB8HZCzRHbBM4D) |
-| الإدارة admin | [معاينة الإدارة](https://snack.expo.dev/pk4bgIZWfJno8r-TSCkZ1) | [افتح الإدارة في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=pk4bgIZWfJno8r-TSCkZ1) |
+| العميل customer | [معاينة العميل](https://snack.expo.dev/IEFyegcz1FV_OxuBOe9Gz) | [افتح العميل في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=IEFyegcz1FV_OxuBOe9Gz) |
+| الإدارة admin | [معاينة الإدارة](https://snack.expo.dev/Re6__GdNYOs_ru5fXlLC8) | [افتح الإدارة في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=Re6__GdNYOs_ru5fXlLC8) |
 
 حدّث Expo Go إلى إصدار يدعم SDK 58، وأغلق جلسة المعاينة القديمة. **استعمل رابط Expo Go المباشر في الجدول أو QR الثابت أدناه** لفتح النسخة المحفوظة دون انتظار جلسة المتصفح. QR الذي تولده صفحة Snack أثناء «Run on device» قد يحتوي `snack-channel` لجلسة حية؛ إذا أغلقت الصفحة أو انقطع الاتصال قد يبقى الهاتف في Connecting. الرابطان المباشران وQR أدناه يحتويان `snack` فقط دون `snack-channel`، وتحقق منهما parser الرسمي.
 
@@ -46,7 +50,7 @@ Ataa/
 
 الإصلاح في أداة النشر داخل `scripts/expo/`: تستبدل require للخط/الشعار/الفيديو في نسخة Snack بكائنات `{uri}` من GitHub عند commit ثابت، وتبقي ملفات Snack كلها CODE. ترخيص OFL كامل ضمن وحدة الأصول. لا تغيير للهوية أو الملفات المحلية في التطبيقين الأصليين؛ Metro المحلي يستمر في تضمين أصول كل تطبيق داخله.
 
-المصدر snapshot من commit `d2524bd` الموجود في main؛ حُوّلت TSX إلى JavaScript مع تكييف الأصول الموصوف أعلاه وحل الاعتماديات قبل الحفظ. لا backend أو أسرار أو بيانات تشغيل حقيقية في المنشور. الروابط نسخ ثابتة؛ تعديل GitHub لا يحدثها تلقائياً. snapshots القديمة محفوظة في سجل التغييرات فقط، ولا تستخدم لإعادة التجربة.
+المصدر snapshot من commit `5a6c82a` الموجود في main؛ حُوّلت TSX إلى JavaScript مع تكييف الأصول الموصوف أعلاه وحل الاعتماديات قبل الحفظ. لا backend أو أسرار أو بيانات تشغيل حقيقية في المنشور. الروابط نسخ ثابتة؛ تعديل GitHub لا يحدثها تلقائياً. snapshots القديمة محفوظة في سجل التغييرات فقط، ولا تستخدم لإعادة التجربة.
 
 [التحقق الشبكي](review/expo/snack-verification.json) يفحص صفحة كل تطبيق وAPI النسخة المحفوظة الذي يستعمله الهاتف، ويطابق الشيفرة والاعتماديات وبصمات الأصول، ويتحقق من غياب binary require وsnack-channel ومن manifest Android وحزمة Expo وبصمتها. لا تحفظ ترويسات تفويض الأصول المؤقتة في Git.
 

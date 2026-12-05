@@ -22,7 +22,7 @@
 
 اللقطات من الواجهات الفعلية: [العميل](review/expo/expressive-customer-home.png)، [الإدارة](review/expo/expressive-admin-home.png)، [المساهمة](review/expo/expressive-customer-donate.png)، وتكبير النص [العميل](review/expo/expressive-customer-large-text.png) و[الإدارة](review/expo/expressive-admin-large-text.png). تُراجع بصريًا بعد الاختبار، ولا تمثل اعتماد صاحب المشروع.
 
-حالة نشر التصميم الجديد: يجري التحقق المحلي قبل نشر snapshots جديدة؛ الروابط السابقة في دليل Expo تخص الإصدار السابق إلى حين تحديثه في commit متابعة. يحتفظ النشر بإصلاح URI للأصول وبروابط QR ثابتة دون انتظار جلسة.
+نشر التصميم الجديد من commit `5a6c82a` على main: [العميل](https://snack.expo.dev/IEFyegcz1FV_OxuBOe9Gz) و[الإدارة](https://snack.expo.dev/Re6__GdNYOs_ru5fXlLC8). تعليمات الفتح المباشر وQR الثابت في [دليل Expo](EXPO_PREVIEW.md). يحتفظ النشر بإصلاح URI للأصول دون انتظار جلسة حية، والروابط ثابتة لهذا الإصدار ولا يحدثها تعديل GitHub تلقائيًا.
 
 لا تعديل في backend/DB/API أو سلطة المال أو سياسة الفائض والمتأخر والعكس/إعادة الفتح. الحالة والمراجعة في ذاكرة كل تطبيق مستقلة ومصطنعة. الهاتف الفعلي وTalkBack وحقوق وسائط المستفيدين واختبار الاستخدام واعتماد المالك ما زالت مفتوحة.
 
@@ -36,3 +36,5 @@ UNPROMPTED DELIVERY GATE
 - Audit CLI : 100/100 Grade A
 - Verdict   : LIMITED — web verified; native device and owner approval pending
 ```
+
+نجح فحص النسختين المنشورتين من API الهاتف ومطابقة الشيفرة والأصول وmanifest Android وحزمة التشغيل، ثم نجحت أربع تجارب في مشغل Snack الرسمي: محفوظ/حي لكل تطبيق، مع الخط والشعار والفيديو والتفاعل. [دليل الشبكة](review/expo/snack-verification.json) و[دليل التنفيذ](review/expo/snack-runtime-checks.json) يصرحان بحدود CORS في المتصفح وأخطاء صفحة الخدمة أثناء الجلسة الحية. روجعت [لقطة Snack للعميل](review/expo/snack-customer-home.png) و[لقطة Snack للإدارة](review/expo/snack-admin-home.png) بصريًا؛ المظهر الجديد منشور بالفعل. لا ادعاء تجربة هاتف فعلي أو TalkBack.

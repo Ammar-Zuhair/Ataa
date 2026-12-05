@@ -1,8 +1,8 @@
 # عطاء — تطبيق العميل
 
-[افتح معاينة العميل على Expo Snack](https://snack.expo.dev/yCA9xjCHB8HZCzRHbBM4D) — النسخة المصححة لخطأ تحميل الأصول. نسخة منشورة ثابتة من d2524bd؛ تعديل ملفات GitHub لا يحدثها تلقائياً.
+[افتح معاينة العميل على Expo Snack](https://snack.expo.dev/IEFyegcz1FV_OxuBOe9Gz) — النسخة الجديدة بالتصميم التعبيري وإصلاح تحميل الأصول. نسخة منشورة ثابتة من 5a6c82a؛ تعديل ملفات GitHub لا يحدثها تلقائياً.
 
-[فتح مباشر في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=yCA9xjCHB8HZCzRHbBM4D) · [QR ثابت دون انتظار جلسة اتصال](../docs/review/expo/snack-customer-qr.svg). أغلق الجلسة القديمة وافتح الرابط الجديد؛ SDK 58 مطلوب.
+[فتح مباشر في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=IEFyegcz1FV_OxuBOe9Gz) · [QR ثابت دون انتظار جلسة اتصال](../docs/review/expo/snack-customer-qr.svg). أغلق الجلسة القديمة وافتح الرابط الجديد؛ SDK 58 مطلوب.
 
 تطبيق React Native/Expo مستقل لمعاينة رحلات P2 بالعربية وRTL. بياناته مصطنعة في الذاكرة، ولا يتصل بـbackend أو OTP أو خدمات تحصيل أو رفع. يستطيع اختيار صورة محلياً دون إرسالها لخدمة، أو استعمال مثال وصفي؛ لا تدخل بيانات حقيقية.
 

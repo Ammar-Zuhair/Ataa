@@ -1,27 +1,31 @@
 {
   "app": "customer",
   "sdk": "58.0.0",
-  "id": "yCA9xjCHB8HZCzRHbBM4D",
-  "url": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=yCA9xjCHB8HZCzRHbBM4D",
-  "hashId": "yCA9xjCHB8HZCzRHbBM4D",
-  "snackId": "297ca3c0-78bd-4b79-b1a3-dda85a9f8eb5",
-  "sourceCommit": "d2524bd4a7da36b2160c4edca432d02f3150e1a9",
-  "sourceHash": "b7f7c8f1d4956c783ed87b9b37edbd4957d7150fbac89b6b0ebab8412e674299",
+  "id": "IEFyegcz1FV_OxuBOe9Gz",
+  "url": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=IEFyegcz1FV_OxuBOe9Gz",
+  "hashId": "IEFyegcz1FV_OxuBOe9Gz",
+  "snackId": "e4c0467b-8f9b-4788-8423-4306259f2f75",
+  "sourceCommit": "5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1",
+  "sourceHash": "d023568f2a2f297f2d807d2a296337603058bfce34e409cf5ad021f9189480af",
   "assetSources": {
     "icon": {
-      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/d2524bd4a7da36b2160c4edca432d02f3150e1a9/customer/assets/icon.jpg"
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/customer/assets/icon.jpg"
     },
     "intro": {
-      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/d2524bd4a7da36b2160c4edca432d02f3150e1a9/customer/assets/intro.mp4"
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/customer/assets/intro.mp4"
     },
     "font": {
-      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/d2524bd4a7da36b2160c4edca432d02f3150e1a9/customer/assets/NotoSansArabic.ttf"
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/customer/assets/NotoSansArabic.ttf"
     }
   },
-  "assetLicenseUrl": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/d2524bd4a7da36b2160c4edca432d02f3150e1a9/customer/assets/OFL.txt",
+  "assetLicenseUrl": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/customer/assets/OFL.txt",
   "assetStrategy": "URI objects; no binary require() or Snack ASSET files",
   "publishedFromBranch": "main",
   "dependencies": {
+    "@expo/vector-icons": {
+      "version": "^15.1.1",
+      "wantedVersion": "^15.0.2"
+    },
     "expo-clipboard": {
       "version": "58.0.4",
       "wantedVersion": "~58.0.4",
@@ -42,6 +46,16 @@
       "handle": "snackager-1/expo-image-picker@58.0.10",
       "peerDependencies": {
         "expo": "*"
+      }
+    },
+    "expo-linear-gradient": {
+      "version": "~58.0.4",
+      "wantedVersion": "~58.0.4",
+      "handle": "snackager-1/expo-linear-gradient@58.0.4",
+      "peerDependencies": {
+        "expo": "*",
+        "react": "*",
+        "react-native": "*"
       }
     },
     "expo-status-bar": {
@@ -78,7 +92,7 @@
     "src/screens.js",
     "src/assets.js"
   ],
-  "createdAt": "2026-12-05T00:52:26.461Z",
+  "createdAt": "2026-12-05T01:19:58.093Z",
   "userAuthorization": "2026-12-05: explicit approval to publish the preview code and required assets to Expo Snack",
-  "supersedesSnapshot": "wFHXehwST8VpqEAjVRrpf"
+  "supersedesSnapshot": "yCA9xjCHB8HZCzRHbBM4D"
 }

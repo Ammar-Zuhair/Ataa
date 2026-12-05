@@ -73,7 +73,7 @@ for app in ['customer', 'admin']:
     assert json.loads(asset_module.split('export default ', 1)[1].split(';\n', 1)[0]) == record['assetSources']
     license_text = json.loads(asset_module.split('export const notoSansArabicLicense = ', 1)[1].rstrip(';\n'))
     assert license_text == (ROOT / app / 'assets/OFL.txt').read_text()
-    for name in ['expo-video', 'expo-image-picker', 'expo-clipboard', 'expo-status-bar']:
+    for name in ['expo-video', 'expo-image-picker', 'expo-clipboard', 'expo-status-bar', 'expo-linear-gradient']:
         assert snack['dependencies'][name].get('handle'), f'Unresolved dependency: {name}'
 
     assets = []

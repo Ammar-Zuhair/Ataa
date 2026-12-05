@@ -6,7 +6,7 @@
 
 P0 ومواصفات P1 مكتملتان؛ **P2 بانتظار اختبار الاستخدام/اعتماد التصميم والأصول**. بطلب المستخدم اللاحق أضيفت مجلدات جذر مستقلة `customer` و`admin` و`backend`: معاينتا Expo Native من 25 شاشة، وخادم NestJS/health فقط. هذه بداية تقنية محدودة من P3 بتفويض صريح للمعاينة وفق ADR-021/022، لا اجتياز تلقائي لبوابة P2 أو قبول P3 الكاملة. لا Auth/OTP/FCM أو API مالي أو DB/RLS/تحصيل عامل. نموذج HTML السابق محفوظ كمرجع. تقرير التحقق وحالة روابط Expo في [EXPO_REVIEW](EXPO_REVIEW.md) و[EXPO_PREVIEW](EXPO_PREVIEW.md).
 
-التطبيقان مستقلان ومؤلفان من RN primitives، وليسا WebView. نجحت فحوص TypeScript وتصدير Metro للمنصات؛ الخادم يبنى ويخدم health، والاختبار لا يثبت APK أو جهازاً أو TalkBack. وافق المستخدم صراحة في 2026-12-05 على نشر الشيفرة والأصول لدى Expo Snack، فنشرت [معاينة العميل](https://snack.expo.dev/yCA9xjCHB8HZCzRHbBM4D) و[معاينة الإدارة](https://snack.expo.dev/pk4bgIZWfJno8r-TSCkZ1). نجح فحص الصفحات والشيفرة والاعتماديات والأصول وmanifest Android وحزمة تشغيل Expo؛ لا اختبار هاتف فعلي أو تشغيل مالي. [دليل الفحص](review/expo/snack-verification.json).
+التطبيقان مستقلان ومؤلفان من RN primitives، وليسا WebView. نجحت فحوص TypeScript وتصدير Metro للمنصات؛ الخادم يبنى ويخدم health، والاختبار لا يثبت APK أو جهازاً أو TalkBack. وافق المستخدم صراحة في 2026-12-05 على نشر الشيفرة والأصول لدى Expo Snack، فنشرت [معاينة العميل](https://snack.expo.dev/IEFyegcz1FV_OxuBOe9Gz) و[معاينة الإدارة](https://snack.expo.dev/Re6__GdNYOs_ru5fXlLC8). نجح فحص الصفحات والشيفرة والاعتماديات والأصول وmanifest Android وحزمة تشغيل Expo؛ لا اختبار هاتف فعلي أو تشغيل مالي. [دليل الفحص](review/expo/snack-verification.json).
 
 
 ## إصلاح معاينتي Snack بعد بلاغ المستخدم

@@ -12,10 +12,10 @@
 
 ## روابط المعاينة على Expo Go
 
-- [تطبيق العميل — customer](https://snack.expo.dev/yCA9xjCHB8HZCzRHbBM4D)
-- [تطبيق الإدارة — admin](https://snack.expo.dev/pk4bgIZWfJno8r-TSCkZ1)
+- [تطبيق العميل — customer](https://snack.expo.dev/IEFyegcz1FV_OxuBOe9Gz)
+- [تطبيق الإدارة — admin](https://snack.expo.dev/Re6__GdNYOs_ru5fXlLC8)
 
-نسختان مصححتان بعد بلاغ الخط/الاتصال، ببيانات مصطنعة على Expo Snack. استخدم روابط Expo Go المباشرة أو QR الثابت في الدليل؛ لا يتطلبان بقاء جلسة Snack مفتوحة. Expo Go يدعم SDK 58 مطلوب. [التعليمات والروابط المباشرة وحدود التحقق](docs/EXPO_PREVIEW.md). هذه snapshots ثابتة وليست نظام تبرعات عاملاً.
+نسختان بالتصميم التعبيري الجديد، مع إصلاح تحميل الأصول وروابط الفتح المباشرة، ببيانات مصطنعة على Expo Snack. استخدم روابط Expo Go المباشرة أو QR الثابت في الدليل؛ لا يتطلبان بقاء جلسة Snack مفتوحة. Expo Go يدعم SDK 58 مطلوب. [التعليمات والروابط المباشرة وحدود التحقق](docs/EXPO_PREVIEW.md). هذه snapshots ثابتة وليست نظام تبرعات عاملاً.
 
 ## مرجع العمل الحالي
 
