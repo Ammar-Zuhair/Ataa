@@ -63,15 +63,24 @@ for app in ['customer', 'admin']:
     assert set(snack['code']) == set(record['sourceFiles'])
     actual = hashlib.sha256(json.dumps(snack['code'], ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
     assert actual == record['sourceHash'], 'Published source differs from prepared source'
+    api_status, _, api_body = fetch(f'https://exp.host/--/api/v2/snack/{record["hashId"]}', {'Snack-Api-Version': '3.0.0'})
+    api = json.loads(api_body)
+    assert api_status == 200 and api['code'] == snack['code'] and api['sdkVersion'] == record['sdk']
+    assert all(file['type'] == 'CODE' for file in api['code'].values()), 'Raw Snack assets need Expo upload metadata'
+    assert not any(re.search(r'require\([\"\x27]\.\./assets/', file['contents']) for file in api['code'].values())
+    assert 'snack-channel=' not in record['url'], 'Saved preview must not wait for a live session'
+    asset_module = snack['code']['src/assets.js']['contents']
+    assert json.loads(asset_module.split('export default ', 1)[1].split(';\n', 1)[0]) == record['assetSources']
+    license_text = json.loads(asset_module.split('export const notoSansArabicLicense = ', 1)[1].rstrip(';\n'))
+    assert license_text == (ROOT / app / 'assets/OFL.txt').read_text()
     for name in ['expo-video', 'expo-image-picker', 'expo-clipboard', 'expo-status-bar']:
         assert snack['dependencies'][name].get('handle'), f'Unresolved dependency: {name}'
 
     assets = []
     for filename in ['assets/icon.jpg', 'assets/intro.mp4', 'assets/NotoSansArabic.ttf', 'assets/OFL.txt']:
-        file = snack['code'][filename]
-        assert file['type'] == 'ASSET'
-        assert file['contents'].startswith('https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/' + record['sourceCommit'] + '/' + app + '/')
-        asset_status, _, content = fetch(file['contents'])
+        source = next((value['uri'] for value in record['assetSources'].values() if value['uri'].endswith('/' + filename)), record['assetLicenseUrl'])
+        assert source == 'https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/' + record['sourceCommit'] + '/' + app + '/' + filename
+        asset_status, _, content = fetch(source)
         expected = (ROOT / app / filename).read_bytes()
         assert asset_status == 200 and content == expected, f'Asset mismatch: {filename}'
         assets.append({'file': filename, 'bytes': len(content), 'sha256': hashlib.sha256(content).hexdigest(), 'verified': True})
@@ -98,6 +107,7 @@ for app in ['customer', 'admin']:
     results.append({
         'app': app, 'pageUrl': page_url, 'expoGoUrl': record['url'], 'snapshotId': record['id'],
         'pageStatus': status, 'sourceHashMatches': True, 'dependencyHandlesVerified': True,
+        'savedSnapshotApiMatches': True, 'binaryRequireAbsent': True, 'liveChannelAbsent': True,
         'assets': assets, 'androidManifestStatus': runtime_status, 'runtimeVersion': manifest['runtimeVersion'],
         'runtimeLaunchAssetSha256Verified': True, 'runtimeLaunchAssetBytes': runtime_assets[launch['url']],
     })
@@ -105,7 +115,7 @@ for app in ['customer', 'admin']:
 report = {
     'checkedAt': datetime.now(timezone.utc).isoformat(), 'sdk': '58.0.0', 'apps': results,
     'checksPass': True, 'physicalDevice': 'not_run',
-    'scope': 'Published source/dependency/asset readback and Expo Go Android protocol/launch-asset verification; not a physical-device or financial test',
+    'scope': 'Published source and saved-snapshot API/dependency/URI-asset readback and Expo Go Android protocol/launch-asset verification; runtime UI checks are in snack-runtime-checks.json; not a physical-device or financial test',
     'requestCompatibility': 'EXPO_DEVICE headers are taken from Expo Go ExpoUpdatesAppLoader.kt; generic requests are not a valid device test',
 }
 (OUT / 'snack-verification.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')

@@ -1,6 +1,7 @@
 # Working on ATAA
 
 - Read `docs/PROJECT_MASTER_PLAN.md`, `docs/PROGRESS.md`, the latest `docs/CHANGELOG.md`, and `docs/ARCHITECTURE_DECISIONS.md` before resuming. Inspect the actual files; distinguish plans from implemented behavior.
+- The owner explicitly requested direct commits/pushes to `main` on 2026-12-05. Use `main` for subsequent changes; preserve remote updates and never force-push. Do not create a separate branch/PR unless later requested.
 - Work within the current user-authorized scope. The owner explicitly requested independent root folders `customer/`, `admin/`, and `backend/`, and Expo previews after the P2 prototype. This authorizes the limited Native preview foundation in ADR-021/022; P2 design approval and full P3 acceptance remain open. Do not claim financial/runtime capabilities that are only simulated.
 - Each root project must be independently installable with its own package.json, pnpm-lock.yaml, source, and necessary assets. Do not add imports outside that project or require a root workspace to run it. Use pnpm and keep native previews separate from production backend authority.
 - Keep Arabic, RTL, Android, YER, separate donor/admin apps, NestJS, PostgreSQL/Supabase, and the backend as the only financial authority.

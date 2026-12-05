@@ -1,12 +1,26 @@
 {
   "app": "customer",
   "sdk": "58.0.0",
-  "id": "wFHXehwST8VpqEAjVRrpf",
-  "url": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=wFHXehwST8VpqEAjVRrpf",
-  "hashId": "wFHXehwST8VpqEAjVRrpf",
-  "snackId": "e1b1902d-5217-499f-8d58-1cfe8ecc7eb6",
-  "sourceCommit": "4715f505003082706ac08540e114e9ad429cc179",
-  "sourceHash": "96d0206d4f18baf1a83c4025dd3e08b3b29037c37ea8d3f952fb9da5f487a9ab",
+  "id": "yCA9xjCHB8HZCzRHbBM4D",
+  "url": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=yCA9xjCHB8HZCzRHbBM4D",
+  "hashId": "yCA9xjCHB8HZCzRHbBM4D",
+  "snackId": "297ca3c0-78bd-4b79-b1a3-dda85a9f8eb5",
+  "sourceCommit": "d2524bd4a7da36b2160c4edca432d02f3150e1a9",
+  "sourceHash": "b7f7c8f1d4956c783ed87b9b37edbd4957d7150fbac89b6b0ebab8412e674299",
+  "assetSources": {
+    "icon": {
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/d2524bd4a7da36b2160c4edca432d02f3150e1a9/customer/assets/icon.jpg"
+    },
+    "intro": {
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/d2524bd4a7da36b2160c4edca432d02f3150e1a9/customer/assets/intro.mp4"
+    },
+    "font": {
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/d2524bd4a7da36b2160c4edca432d02f3150e1a9/customer/assets/NotoSansArabic.ttf"
+    }
+  },
+  "assetLicenseUrl": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/d2524bd4a7da36b2160c4edca432d02f3150e1a9/customer/assets/OFL.txt",
+  "assetStrategy": "URI objects; no binary require() or Snack ASSET files",
+  "publishedFromBranch": "main",
   "dependencies": {
     "expo-clipboard": {
       "version": "58.0.4",
@@ -62,12 +76,9 @@
     "src/tokens.js",
     "src/fixtures.js",
     "src/screens.js",
-    "assets/icon.jpg",
-    "assets/intro.mp4",
-    "assets/NotoSansArabic.ttf",
-    "assets/OFL.txt"
+    "src/assets.js"
   ],
-  "createdAt": "2026-12-05T00:29:53.909Z",
+  "createdAt": "2026-12-05T00:52:26.461Z",
   "userAuthorization": "2026-12-05: explicit approval to publish the preview code and required assets to Expo Snack",
-  "supersedesSnapshot": "dp9onPaQzSOwv4bcam9oG"
+  "supersedesSnapshot": "wFHXehwST8VpqEAjVRrpf"
 }

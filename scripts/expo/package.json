@@ -1,0 +1,9 @@
+{
+  "name": "ataa-preview-publisher",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "dependencies": {
+    "snack-sdk": "7.4.0",
+    "toqr": "0.1.1"
+  }
+}

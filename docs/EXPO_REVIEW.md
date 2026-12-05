@@ -2,9 +2,28 @@
 
 التاريخ: 2026-12-04 (UTC). نقطة البداية `2bcd5f5` بعد دمج PR #1. طلب المستخدم مجلدات customer/admin/backend ورابطَي Expo؛ التنفيذ في فرع `feature/separate-expo-apps`. لا نعلن اكتمال P2 أو P3 أو تشغيل مالي.
 
+## الحالة الحالية بعد بلاغ التشغيل — 2026-12-05
+
+طلب المستخدم إصلاح فشل النسختين والرفع مباشرة على main. أُعيد إنتاج خطأ الخط كـJavaScript في مشغل Snack؛ عُدّلت أداة النشر إلى URI للأصول ونُشرت بدائل: [العميل](https://snack.expo.dev/yCA9xjCHB8HZCzRHbBM4D) و[الإدارة](https://snack.expo.dev/pk4bgIZWfJno8r-TSCkZ1). [دليل التشغيل الحالي](EXPO_PREVIEW.md) يتضمن روابط Expo Go وQR ثابتة دون انتظار جلسة متصفح.
+
+نجحت أربع تجارب تنفيذ داخل مشغل Snack الرسمي، محفوظة وحية لكل تطبيق، مع تحميل الخط والشعار ومعلومات فيديو المقدمة ورحلة ضيف/إيصال ومراجعة إدارة. [التقرير](review/expo/snack-runtime-checks.json) يبين أن التشغيل المحفوظ المعزول بلا أخطاء JS، ويصرح بجسر CORS لخدمة API في المتصفح وأخطاء الصفحة الخارجية أثناء الوضع الحي. [فحص الهاتف الشبكي](review/expo/snack-verification.json) يقرأ API النسخة المحفوظة ويطابق الشيفرة والأصول وmanifest وحزمة Expo؛ لا يعوض تشغيل هاتف فعلي. روجعت بصرياً [لقطة العميل](review/expo/snack-customer-home.png) و[لقطة الإدارة](review/expo/snack-admin-home.png).
+
+الاختبار السابق أدناه كان ناقصاً لإثبات التشغيل، وبقي هنا كسجل تاريخي. النسختان القديمتان لا تستخدمان لإعادة التجربة. التطبيقات المحلية لم تحتج تغيير UI؛ الإصلاح في نسخة Snack وأداة نشرها. التحديثات ترفع مباشرة إلى main وفق ADR-024؛ الفرع المذكور في بداية التقرير يصف التأسيس القديم فقط. لم تختبر النسختان المصححتان على هاتف/TalkBack بواسطة الوكيل.
+
+```text
+UNPROMPTED DELIVERY GATE
+- Direction : DESIGN.md applied; existing screens unchanged
+- Tier 1    : PASS within reviewed web-runtime scope; native device not_run
+- Tier 2    : PASS within reviewed web-runtime scope; native device not_run
+- Audit CLI : N/A (no app UI source edited)
+- Verdict   : LIMITED — Snack runtime tested; corrected phone/TalkBack test pending
+```
+
+## سجل النشر الأول (استُبدلت الروابط بعد بلاغ التشغيل)
+
 ## تحديث النشر — 2026-12-05
 
-وافق صاحب المشروع صراحة على نشر شيفرة المعاينة وأصولها على Expo Snack. حُلّ الحظر السابق ونشرت [نسخة العميل](https://snack.expo.dev/wFHXehwST8VpqEAjVRrpf) و[نسخة الإدارة](https://snack.expo.dev/oMRPC53fmnuYjb5zNuqwU). [دليل النشر والروابط](EXPO_PREVIEW.md) و[التحقق](review/expo/snack-verification.json) هما الحالة الحالية. الفقرة «الرابطان وحظر النشر» أدناه تسجل حالة تقرير التأسيس قبل هذه الموافقة، ولا تعني استمرار الحظر.
+وافق صاحب المشروع صراحة على نشر شيفرة المعاينة وأصولها على Expo Snack. حُلّ الحظر السابق ونشرت [نسخة العميل](https://snack.expo.dev/wFHXehwST8VpqEAjVRrpf) و[نسخة الإدارة](https://snack.expo.dev/oMRPC53fmnuYjb5zNuqwU). [دليل النشر والروابط](EXPO_PREVIEW.md) و[التحقق](review/expo/snack-verification.json) كانا دليل النشر الأول؛ الإصلاح أعلاه هو الحالة الحالية. الفقرة «الرابطان وحظر النشر» أدناه تسجل حالة تقرير التأسيس قبل هذه الموافقة، ولا تعني استمرار الحظر.
 
 نجح فحص HTTP 200 للصفحتين، وبصمة الشيفرة المحفوظة ومحلول اعتماديات Snack، ومطابقة الأصول الأربع، وmanifest Android لـSDK 58 وحزمة تشغيل Expo وبصمتها. لم يتم تشغيل جهاز فعلي أو اختبار مال. طلب HTTP العام أعاد أولاً 429 ثم نجح طلب الهاتف الفعلي بـEXPO_DEVICE؛ تفويض تنزيل الأصول استهلك في الذاكرة ولم يحفظ في الأدلة.
 

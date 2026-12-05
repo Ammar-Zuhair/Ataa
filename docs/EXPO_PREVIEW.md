@@ -30,16 +30,46 @@ Ataa/
 
 | التطبيق | صفحة المعاينة وQR | فتح مباشر من هاتف يحتوي Expo Go |
 |---|---|---|
-| العميل customer | [معاينة العميل](https://snack.expo.dev/wFHXehwST8VpqEAjVRrpf) | [افتح العميل في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=wFHXehwST8VpqEAjVRrpf) |
-| الإدارة admin | [معاينة الإدارة](https://snack.expo.dev/oMRPC53fmnuYjb5zNuqwU) | [افتح الإدارة في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=oMRPC53fmnuYjb5zNuqwU) |
+| العميل customer | [معاينة العميل](https://snack.expo.dev/yCA9xjCHB8HZCzRHbBM4D) | [افتح العميل في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=yCA9xjCHB8HZCzRHbBM4D) |
+| الإدارة admin | [معاينة الإدارة](https://snack.expo.dev/pk4bgIZWfJno8r-TSCkZ1) | [افتح الإدارة في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=pk4bgIZWfJno8r-TSCkZ1) |
 
-حدّث Expo Go إلى إصدار يدعم SDK 58. افتح صفحة المعاينة ثم اختر تشغيلها على جهازك وامسح QR من Expo Go، أو استخدم الرابط المباشر من الهاتف. لا يحتاج تشغيل هذه النسخ إلى بقاء خادم Cloud أو نفق ngrok قيد التشغيل.
+حدّث Expo Go إلى إصدار يدعم SDK 58، وأغلق جلسة المعاينة القديمة. **استعمل رابط Expo Go المباشر في الجدول أو QR الثابت أدناه** لفتح النسخة المحفوظة دون انتظار جلسة المتصفح. QR الذي تولده صفحة Snack أثناء «Run on device» قد يحتوي `snack-channel` لجلسة حية؛ إذا أغلقت الصفحة أو انقطع الاتصال قد يبقى الهاتف في Connecting. الرابطان المباشران وQR أدناه يحتويان `snack` فقط دون `snack-channel`، وتحقق منهما parser الرسمي.
 
-المصدر snapshot من commit `4715f50`؛ حُوّلت TSX إلى JavaScript دون تغيير الواجهة، وحُلّت اعتماديات Snack قبل الحفظ. الأصول تشير إلى ملفات GitHub المثبتة عند commit نفسه؛ شملت نسخة الشيفرة فقط التطبيق وUI/tokens/fixtures/metadata، ولا backend أو أسراراً أو بيانات تشغيل حقيقية. لم تُنشأ خدمات مال أو OTP/FCM.
+| التطبيق | QR للنسخة المحفوظة |
+|---|---|
+| العميل | ![QR تطبيق العميل](review/expo/snack-customer-qr.svg) |
+| الإدارة | ![QR تطبيق الإدارة](review/expo/snack-admin-qr.svg) |
 
-الروابط نسخ ثابتة؛ تعديل GitHub لا يحدثها تلقائياً. صفحة Snack تتيح فحص/نسخ الشيفرة، ويمكن حفظ fork في حساب Expo عند الرغبة. [دليل النشر والتحقق](review/expo/snack-verification.json) يثبت صفحتين HTTP 200، وبصمة الشيفرة، وحزم الفيديو/الصور/النسخ، والأصول الأربع لكل تطبيق، وmanifest Android لـ`exposdk:58.0.0` وحزمة التشغيل وبصمتها.
+### إصلاح بلاغ المستخدم — 2026-12-05
 
-التحقق استخدم بروتوكول عميل Expo Go وترويساته الفعلية وتفويض الأصول الذي تعيده الخدمة. طلب الويب العام وحده أعاد أولاً 429؛ لم يتكرر مع طلب الهاتف الصحيح. لا تحفظ ترويسات التفويض المؤقتة في Git أو الأدلة. لم تختبر نسخة على هاتف فعلي أو TalkBack؛ الروابط والفحوص الشبكية لا تغلق بوابات P2/P3.
+النسختان السابقتان لم تكونا سليمتين للتشغيل؛ فحص HTTP/manifest وحزمة Expo العامة لم يختبر تنفيذ شيفرة التطبيق. أبلغ المستخدم عن Connecting للعميل وخطأ تحليل NotoSansArabic.ttf للإدارة. أُعيد إنتاج الخطأ الأحمر نفسه داخل مشغل Snack في المتصفح. عند وصول الملفات عبر جلسة حية، يتعرف Snack على الأصول المرفوعة إلى مسار `~asset` الخاص به؛ روابط GitHub الخام في ملفات ASSET لا تحمل هذا الشكل، فحمّل الخط على أنه JavaScript.
+
+الإصلاح في أداة النشر داخل `scripts/expo/`: تستبدل require للخط/الشعار/الفيديو في نسخة Snack بكائنات `{uri}` من GitHub عند commit ثابت، وتبقي ملفات Snack كلها CODE. ترخيص OFL كامل ضمن وحدة الأصول. لا تغيير للهوية أو الملفات المحلية في التطبيقين الأصليين؛ Metro المحلي يستمر في تضمين أصول كل تطبيق داخله.
+
+المصدر snapshot من commit `d2524bd` الموجود في main؛ حُوّلت TSX إلى JavaScript مع تكييف الأصول الموصوف أعلاه وحل الاعتماديات قبل الحفظ. لا backend أو أسرار أو بيانات تشغيل حقيقية في المنشور. الروابط نسخ ثابتة؛ تعديل GitHub لا يحدثها تلقائياً. snapshots القديمة محفوظة في سجل التغييرات فقط، ولا تستخدم لإعادة التجربة.
+
+[التحقق الشبكي](review/expo/snack-verification.json) يفحص صفحة كل تطبيق وAPI النسخة المحفوظة الذي يستعمله الهاتف، ويطابق الشيفرة والاعتماديات وبصمات الأصول، ويتحقق من غياب binary require وsnack-channel ومن manifest Android وحزمة Expo وبصمتها. لا تحفظ ترويسات تفويض الأصول المؤقتة في Git.
+
+[اختبار التنفيذ في Snack](review/expo/snack-runtime-checks.json) شغّل النسختين في المشغل الرسمي عبر الجلسة الحية والنسخة المحفوظة، وتحقق من ظهور الشاشتين والخط والشعار ورحلة ضيف/إيصال ومراجعة إدارة ومعلومات فيديو المقدمة. اختبار النسخة المحفوظة في متصفح مستقل يجسر CORS لخدمة exp.host باستجابة API الحقيقية دون تعديل الشيفرة؛ الهاتف لا يستعمل قيود CORS للمتصفح. لم تظهر أخطاء JS غير معالجة في التشغيل المعزول. صفحة Snack الحية أصدرت أخطاء مبهمة/تخزين مسجلة في التقرير مع نجاح العرض والتفاعل؛ لا ننسبها إلى إطار محدد دون دليل.
+
+اللقطتان [العميل](review/expo/snack-customer-home.png) و[الإدارة](review/expo/snack-admin-home.png) من المشغل الرسمي، ورُوجعتا بصرياً. لم تُختبر النسختان المصححتان على هاتف فعلي أو TalkBack بواسطة الوكيل؛ هذا التحقق أوسع من السابق ولا يدعي إغلاق P2/P3 أو تشغيل المال.
+
+### إعادة النشر
+
+```sh
+pnpm --dir customer install --frozen-lockfile
+pnpm --dir admin install --frozen-lockfile
+pnpm --dir scripts/expo install --frozen-lockfile
+node scripts/expo/publish.cjs customer --check
+node scripts/expo/publish.cjs admin --check
+node scripts/expo/publish.cjs customer
+node scripts/expo/publish.cjs admin
+node scripts/expo/write_qr.cjs
+python3 scripts/design/check_snack.py
+python3 scripts/design/check_snack_runtime.py
+```
+
+تحتاج أوامر النشر شبكة، وPython/Playwright/Chromium لاختبار المشغل. في شبكة تستخدم proxy مع Node يمكن تعيين `NODE_USE_ENV_PROXY=1`. ثبّت مصدر التطبيق في commit وارفعه أولاً؛ ترفض الأداة ملفات تطبيق غير مثبتة أو أصولاً غير متاحة من GitHub، وتطابق محتواها قبل النشر. `--check` يتحقق دون إنشاء Snack جديد. تحفظ الأداة معرفات النشر وبصماتها في docs/review/expo. راجع الروابط الناتجة وحدّث الوثائق قبل رفعها. موافقة المستخدم على الوجهة والحمولة نفسها قائمة وفق ADR-023؛ ارفع إلى `main` مباشرة وفق توجيهه اللاحق وADR-024 دون force push.
 
 ## التحقق وحدوده
 

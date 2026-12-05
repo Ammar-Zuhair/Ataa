@@ -1,15 +1,18 @@
 {
-  "checkedAt": "2026-12-05T00:35:55.214124+00:00",
+  "checkedAt": "2026-12-05T00:54:37.385351+00:00",
   "sdk": "58.0.0",
   "apps": [
     {
       "app": "customer",
-      "pageUrl": "https://snack.expo.dev/wFHXehwST8VpqEAjVRrpf",
-      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=wFHXehwST8VpqEAjVRrpf",
-      "snapshotId": "wFHXehwST8VpqEAjVRrpf",
+      "pageUrl": "https://snack.expo.dev/yCA9xjCHB8HZCzRHbBM4D",
+      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=yCA9xjCHB8HZCzRHbBM4D",
+      "snapshotId": "yCA9xjCHB8HZCzRHbBM4D",
       "pageStatus": 200,
       "sourceHashMatches": true,
       "dependencyHandlesVerified": true,
+      "savedSnapshotApiMatches": true,
+      "binaryRequireAbsent": true,
+      "liveChannelAbsent": true,
       "assets": [
         {
           "file": "assets/icon.jpg",
@@ -43,12 +46,15 @@
     },
     {
       "app": "admin",
-      "pageUrl": "https://snack.expo.dev/oMRPC53fmnuYjb5zNuqwU",
-      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=oMRPC53fmnuYjb5zNuqwU",
-      "snapshotId": "oMRPC53fmnuYjb5zNuqwU",
+      "pageUrl": "https://snack.expo.dev/pk4bgIZWfJno8r-TSCkZ1",
+      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=pk4bgIZWfJno8r-TSCkZ1",
+      "snapshotId": "pk4bgIZWfJno8r-TSCkZ1",
       "pageStatus": 200,
       "sourceHashMatches": true,
       "dependencyHandlesVerified": true,
+      "savedSnapshotApiMatches": true,
+      "binaryRequireAbsent": true,
+      "liveChannelAbsent": true,
       "assets": [
         {
           "file": "assets/icon.jpg",
@@ -83,6 +89,6 @@
   ],
   "checksPass": true,
   "physicalDevice": "not_run",
-  "scope": "Published source/dependency/asset readback and Expo Go Android protocol/launch-asset verification; not a physical-device or financial test",
+  "scope": "Published source and saved-snapshot API/dependency/URI-asset readback and Expo Go Android protocol/launch-asset verification; runtime UI checks are in snack-runtime-checks.json; not a physical-device or financial test",
   "requestCompatibility": "EXPO_DEVICE headers are taken from Expo Go ExpoUpdatesAppLoader.kt; generic requests are not a valid device test"
 }
