@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-04T23:51:51.276317+00:00",
+  "node": "24.22.3",
+  "pnpm": "11.25.0",
+  "projects": [
+    {
+      "name": "customer",
+      "typecheck": "passed",
+      "expoInstallCheck": "passed",
+      "exportCommand": "expo export --platform all --max-workers 2",
+      "nativeExports": [
+        {
+          "platform": "ios",
+          "file": "_expo/static/js/ios/index-d390c2019187190e85e6686c52698cc8.hbc",
+          "bytes": 1609194,
+          "sha256": "38bd4db9ff1b3394b1a91bbacb60910a87591886a43947e84e69236a57074134"
+        },
+        {
+          "platform": "android",
+          "file": "_expo/static/js/android/index-2ffbd5bcfee60566cf7e76ce7c78cc29.hbc",
+          "bytes": 1613936,
+          "sha256": "09808b2157f9bd36446c93379c3939b7f47a359d90ba8e78a889057157d0d8f5"
+        }
+      ],
+      "webExport": "passed",
+      "expoVersion": "58.1.1",
+      "reactNativeVersion": "0.88.1"
+    },
+    {
+      "name": "admin",
+      "typecheck": "passed",
+      "expoInstallCheck": "passed",
+      "exportCommand": "expo export --platform all --max-workers 2",
+      "nativeExports": [
+        {
+          "platform": "ios",
+          "file": "_expo/static/js/ios/index-fb767625d388409667bc138d69984d90.hbc",
+          "bytes": 1601856,
+          "sha256": "84917f8c7f156482d839d250a94b47f15f3321f10b6527b2557b541c6f153f10"
+        },
+        {
+          "platform": "android",
+          "file": "_expo/static/js/android/index-18b208c4fe1f7251fb2210ca4afa9b2d.hbc",
+          "bytes": 1606547,
+          "sha256": "4468cfe1fcb5e9d23165160790194cd0f7ffd3ec50ebbf0a603955f2146ef74a"
+        }
+      ],
+      "webExport": "passed",
+      "expoVersion": "58.1.1",
+      "reactNativeVersion": "0.88.1"
+    }
+  ],
+  "backend": {
+    "typecheck": "passed",
+    "build": "passed",
+    "healthHttp": "passed",
+    "test": "1 passed; health and 404 for unimplemented financial endpoint"
+  },
+  "expoGoPhone": "not_run",
+  "androidApk": "not_run",
+  "talkBack": "not_run",
+  "remoteExpoLinks": "pending explicit Expo Snack publish approval; no remote links created",
+  "checksPass": true,
+  "separationInstall": {
+    "method": "copied each project to an independent /tmp/ataa-separation subdirectory; normal registry checks preserved",
+    "customer": "frozen-lockfile install and typecheck passed",
+    "admin": "frozen-lockfile install and typecheck passed",
+    "backend": "frozen-lockfile install and build passed",
+    "offlineAttempt": "missing registry metadata; reran normal online verification successfully"
+  }
+}

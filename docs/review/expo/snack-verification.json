@@ -1,0 +1,88 @@
+{
+  "checkedAt": "2026-12-05T00:35:55.214124+00:00",
+  "sdk": "58.0.0",
+  "apps": [
+    {
+      "app": "customer",
+      "pageUrl": "https://snack.expo.dev/wFHXehwST8VpqEAjVRrpf",
+      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=wFHXehwST8VpqEAjVRrpf",
+      "snapshotId": "wFHXehwST8VpqEAjVRrpf",
+      "pageStatus": 200,
+      "sourceHashMatches": true,
+      "dependencyHandlesVerified": true,
+      "assets": [
+        {
+          "file": "assets/icon.jpg",
+          "bytes": 181130,
+          "sha256": "eb3a1e8590ad30ce7259d357ba2aefb30a1f56f3795a18c0471af2e78b3d135f",
+          "verified": true
+        },
+        {
+          "file": "assets/intro.mp4",
+          "bytes": 1190820,
+          "sha256": "81c16c53da22818b56f88a1bdff469e7e26dacd87e2b92f730e6e383f9e9ef0a",
+          "verified": true
+        },
+        {
+          "file": "assets/NotoSansArabic.ttf",
+          "bytes": 844676,
+          "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+          "verified": true
+        },
+        {
+          "file": "assets/OFL.txt",
+          "bytes": 4381,
+          "sha256": "df5143cdf3380169f2d03bf6d2cd243e85621fd097e608c3607cf7f9c9884ae6",
+          "verified": true
+        }
+      ],
+      "androidManifestStatus": 200,
+      "runtimeVersion": "exposdk:58.0.0",
+      "runtimeLaunchAssetSha256Verified": true,
+      "runtimeLaunchAssetBytes": 11020920
+    },
+    {
+      "app": "admin",
+      "pageUrl": "https://snack.expo.dev/oMRPC53fmnuYjb5zNuqwU",
+      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=oMRPC53fmnuYjb5zNuqwU",
+      "snapshotId": "oMRPC53fmnuYjb5zNuqwU",
+      "pageStatus": 200,
+      "sourceHashMatches": true,
+      "dependencyHandlesVerified": true,
+      "assets": [
+        {
+          "file": "assets/icon.jpg",
+          "bytes": 181130,
+          "sha256": "eb3a1e8590ad30ce7259d357ba2aefb30a1f56f3795a18c0471af2e78b3d135f",
+          "verified": true
+        },
+        {
+          "file": "assets/intro.mp4",
+          "bytes": 1190820,
+          "sha256": "81c16c53da22818b56f88a1bdff469e7e26dacd87e2b92f730e6e383f9e9ef0a",
+          "verified": true
+        },
+        {
+          "file": "assets/NotoSansArabic.ttf",
+          "bytes": 844676,
+          "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+          "verified": true
+        },
+        {
+          "file": "assets/OFL.txt",
+          "bytes": 4381,
+          "sha256": "df5143cdf3380169f2d03bf6d2cd243e85621fd097e608c3607cf7f9c9884ae6",
+          "verified": true
+        }
+      ],
+      "androidManifestStatus": 200,
+      "runtimeVersion": "exposdk:58.0.0",
+      "runtimeLaunchAssetSha256Verified": true,
+      "runtimeLaunchAssetBytes": 11020920
+    }
+  ],
+  "checksPass": true,
+  "physicalDevice": "not_run",
+  "scope": "Published source/dependency/asset readback and Expo Go Android protocol/launch-asset verification; not a physical-device or financial test",
+  "requestCompatibility": "EXPO_DEVICE headers are taken from Expo Go ExpoUpdatesAppLoader.kt; generic requests are not a valid device test"
+}

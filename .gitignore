@@ -4,5 +4,8 @@ __pycache__/
 .env.*
 !.env.example
 node_modules/
+.expo/
+dist/
+coverage/
 test-results/
 .DS_Store

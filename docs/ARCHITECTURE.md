@@ -1,6 +1,6 @@
 # معمارية عطاء
 
-الحالة: تصميم مستهدف؛ لا مكونات عاملة حالياً. التحكم المالي الضيق وقدرة الضيف اعتمدا ضمن تفويض التفاصيل، وExpo Development Build خيار التأسيس مع بوابة تجربة توافق؛ [السجل](ARCHITECTURE_DECISIONS.md) و[سياسات التشغيل](OPERATING_POLICIES.md) يحددان التفاصيل الحالية.
+الحالة: معمارية مالية مستهدفة؛ توجد معاينتان Native في customer وadmin مستقلتان ببيانات في الذاكرة، وخادم NestJS في backend مع health فقط. لا اتصال مالي أو DB/Auth عامل بينهما. التحكم المالي الضيق وقدرة الضيف اعتمدا ضمن تفويض التفاصيل، وExpo Development Build خيار التأسيس مع بوابة تجربة توافق؛ [السجل](ARCHITECTURE_DECISIONS.md) و[سياسات التشغيل](OPERATING_POLICIES.md) يحددان التفاصيل الحالية.
 
 ## الحدود وتدفق البيانات
 
@@ -80,3 +80,7 @@ Auth يثبت الهوية؛ NestJS يتحقق من الجلسة والصلاح�
 local وstaging وproduction مستقلة؛ بيانات اصطناعية فقط في الاختبارات. لم تعتمد استضافة API أو حسابات سحابية. يجب تثبيت HTTPS وإدارة أسرار ومراقبة وhealth checks ومهام انتهاء الحملات وحذف الرفع اليتيم وأحداث outbox. لا Redis إلزامي حالياً؛ معالج outbox بالقاعدة مقترح يكفي كبداية ويختبر الحمل قبل التوسع.
 
 تحتاج استعادة DB والملفات معاً: [توثيق Supabase للنسخ](https://supabase.com/docs/guides/platform/backups) يبين أن نسخ القاعدة لا تتضمن محتوى Storage. سلوك القفل موثق في [PostgreSQL](https://www.postgresql.org/docs/17/explicit-locking.html)، وحدود الامتياز في [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security). روجعت هذه المصادر في 2026-12-04، ولا يعني الاستشهاد تثبيت إصدار Postgres 17 للمشروع.
+
+## تنظيم المستودع الحالي
+
+طلب صاحب المشروع customer وadmin وbackend في الجذر، وقابلية نقل كل مجلد مستقلاً، وفق ADR-021. لكل مشروع حزم وlockfile، ولا اعتماد runtime على مجلد شقيق أو packages/ui. ملف [EXPO_PREVIEW](EXPO_PREVIEW.md) يميز هذه المعاينات من حدود الخادم المالي المصمم أعلاه.

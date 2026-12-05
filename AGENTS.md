@@ -1,7 +1,8 @@
 # Working on ATAA
 
 - Read `docs/PROJECT_MASTER_PLAN.md`, `docs/PROGRESS.md`, the latest `docs/CHANGELOG.md`, and `docs/ARCHITECTURE_DECISIONS.md` before resuming. Inspect the actual files; distinguish plans from implemented behavior.
-- Work one phase at a time. The current scope is product decisions, documentation, and design skill setup. Do not build all applications or claim runtime checks during a documentation task.
+- Work within the current user-authorized scope. The owner explicitly requested independent root folders `customer/`, `admin/`, and `backend/`, and Expo previews after the P2 prototype. This authorizes the limited Native preview foundation in ADR-021/022; P2 design approval and full P3 acceptance remain open. Do not claim financial/runtime capabilities that are only simulated.
+- Each root project must be independently installable with its own package.json, pnpm-lock.yaml, source, and necessary assets. Do not add imports outside that project or require a root workspace to run it. Use pnpm and keep native previews separate from production backend authority.
 - Keep Arabic, RTL, Android, YER, separate donor/admin apps, NestJS, PostgreSQL/Supabase, and the backend as the only financial authority.
 - Count late transfers and surplus in the original campaign after authorized receipt review. Only the platform manager may reverse entries or reopen campaigns; neither action edits or deletes financial history.
 - Financial review uses private receipt images. Public campaign execution proof uses separately reviewed photos and videos. Never publish donor receipts as execution evidence.

@@ -1,6 +1,6 @@
 # DESIGN.md — ATAA | عطاء
 
-حالة المرجع: اتجاه أساسي اختير بتفويض صاحب المشروع في 2026-12-04. نموذج P2 الأولي موجود في docs/design/prototype، ولم يعتمد بعد؛ ليس تطبيق Android منفذاً. يطبق على التطبيقين طوال التطوير، وتثبت تفاصيل الشاشات في P2. لا نستبدل هوية الأخضر والأبيض بنتائج مولد عامة.
+حالة المرجع: اتجاه أساسي اختير بتفويض صاحب المشروع في 2026-12-04. نموذج P2 الأولي موجود في docs/design/prototype، ولم يعتمد بعد؛ أضيفت لاحقاً معاينتا Expo Native في customer وadmin بطلب المستخدم؛ لا تشغيل مالي أو اعتماد جهاز/تصميم نهائي بعد. يطبق على التطبيقين طوال التطوير، وتثبت تفاصيل الشاشات في P2. لا نستبدل هوية الأخضر والأبيض بنتائج مولد عامة.
 
 ## 1. Aesthetic Point of View
 
@@ -58,4 +58,4 @@
 - لا تساوي بين «اكتمل التمويل» و«تم التنفيذ». يعرض إجمالي المال كاملاً والفائض بوضوح، وتظهر الصور والفيديوهات المنشورة في قسم مستقل لتوثيق التنفيذ.
 - لا نصوص DOM/HTML أو CSS hover/viewport أو مكتبات GSAP في تطبيق Native. تترجم مقاصد Unprompted إلى Pressable وaccessibility props وقياسات dp/sp؛ اختبارات CSS وحدها لا تثبت صلاحية React Native.
 
-المصادر: [حوكمة المهارات](docs/design/SKILLS_SETUP.md)، [إتاحة React Native](https://reactnative.dev/docs/accessibility)، [مصدر خط Noto العربي وترخيصه](https://github.com/notofonts/arabic). في P2 صار packages/ui/tokens.json مصدر القيم الرقمي، وتولد منه tokens.css للنموذج؛ هذا الملف مرجع اتجاه التصميم. لا مكونات تطبيق Native مثبتة قبل تجربة P3.
+المصادر: [حوكمة المهارات](docs/design/SKILLS_SETUP.md)، [إتاحة React Native](https://reactnative.dev/docs/accessibility)، [مصدر خط Noto العربي وترخيصه](https://github.com/notofonts/arabic). في P2 صار packages/ui/tokens.json مصدر القيم الرقمي، وتولد منه tokens.css للنموذج؛ هذا الملف مرجع اتجاه التصميم. أضيفت مكونات RN الأساسية لمعاينتي Expo بعد طلب المستخدم؛ توافق RNR runtime وDevelopment Build والإتاحة على الجهاز لم يعتمد بعد.

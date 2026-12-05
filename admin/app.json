@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "عطاء — الإدارة",
+    "slug": "ataa-admin",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.jpg",
+    "scheme": "ataa-admin",
+    "android": {
+      "package": "org.ataa.admin",
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "extra": {
+      "previewOnly": true
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

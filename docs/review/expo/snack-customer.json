@@ -1,0 +1,73 @@
+{
+  "app": "customer",
+  "sdk": "58.0.0",
+  "id": "wFHXehwST8VpqEAjVRrpf",
+  "url": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=wFHXehwST8VpqEAjVRrpf",
+  "hashId": "wFHXehwST8VpqEAjVRrpf",
+  "snackId": "e1b1902d-5217-499f-8d58-1cfe8ecc7eb6",
+  "sourceCommit": "4715f505003082706ac08540e114e9ad429cc179",
+  "sourceHash": "96d0206d4f18baf1a83c4025dd3e08b3b29037c37ea8d3f952fb9da5f487a9ab",
+  "dependencies": {
+    "expo-clipboard": {
+      "version": "58.0.4",
+      "wantedVersion": "~58.0.4",
+      "handle": "snackager-1/expo-clipboard@58.0.4",
+      "peerDependencies": {
+        "expo": "*",
+        "react": "*",
+        "react-native": "*"
+      }
+    },
+    "expo-font": {
+      "version": "58.0.12",
+      "wantedVersion": "~58.0.12"
+    },
+    "expo-image-picker": {
+      "version": "58.0.10",
+      "wantedVersion": "~58.0.10",
+      "handle": "snackager-1/expo-image-picker@58.0.10",
+      "peerDependencies": {
+        "expo": "*"
+      }
+    },
+    "expo-status-bar": {
+      "version": "58.0.5",
+      "wantedVersion": "~58.0.5",
+      "handle": "snackager-1/expo-status-bar@58.0.5",
+      "peerDependencies": {
+        "expo": "*",
+        "react": "*",
+        "react-native": "*"
+      }
+    },
+    "expo-video": {
+      "version": "58.0.14",
+      "wantedVersion": "~58.0.14",
+      "handle": "snackager-1/expo-video@58.0.14",
+      "peerDependencies": {
+        "expo": "*",
+        "react": "*",
+        "react-native": "*"
+      }
+    },
+    "react-native-safe-area-context": {
+      "version": "5.11.1",
+      "wantedVersion": "~5.11.1"
+    }
+  },
+  "missingDependencies": {},
+  "sourceFiles": [
+    "App.js",
+    "src/ui.js",
+    "src/tokens.js",
+    "src/fixtures.js",
+    "src/screens.js",
+    "assets/icon.jpg",
+    "assets/intro.mp4",
+    "assets/NotoSansArabic.ttf",
+    "assets/OFL.txt"
+  ],
+  "createdAt": "2026-12-05T00:29:53.909Z",
+  "userAuthorization": "2026-12-05: explicit approval to publish the preview code and required assets to Expo Snack",
+  "supersedesSnapshot": "dp9onPaQzSOwv4bcam9oG"
+}
