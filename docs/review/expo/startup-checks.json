@@ -33,5 +33,18 @@
       "expoGoProtocol": true
     }
   ],
-  "scope": "Explicit --go startup and actual Expo CLI runtime=expo Android deep link; the generic open endpoint may offer a runtime chooser. Not a phone/QR scan or network reachability test"
+  "scope": "Explicit --go startup and actual Expo CLI runtime=expo Android deep link; the generic open endpoint may offer a runtime chooser. Not a phone/QR scan or network reachability test",
+  "interactiveTerminalCheck": {
+    "apps": [
+      "customer",
+      "admin"
+    ],
+    "command": "pnpm start",
+    "observed": [
+      "Scan the QR code above to open in Expo Go.",
+      "Using Expo Go (Press s to switch to development build)"
+    ],
+    "metroProtocol": "exp://",
+    "physicalQrScan": "not_run"
+  }
 }

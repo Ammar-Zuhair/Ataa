@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-12-05T16:32:14.604Z",
+  "sourceCommit": "6c4a3aeb344959447d5caad30e284aff169c8946",
+  "branch": "main",
+  "runUrl": "https://github.com/Ammar-Zuhair/Ataa/actions/runs/47541000988",
+  "runs": [
+    {
+      "id": 47541000988,
+      "name": "Project checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 3,
+      "jobs_url": "https://api.github.com/repos/Ammar-Zuhair/Ataa/actions/runs/47541000988/jobs",
+      "logs_url": "https://api.github.com/repos/Ammar-Zuhair/Ataa/actions/runs/47541000988/logs",
+      "workflow_id": 442005062
+    }
+  ],
+  "jobs": [
+    {
+      "id": 145741714553,
+      "name": "android-build (customer)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145741715325,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145741716166,
+      "name": "repository",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145741716188,
+      "name": "mobile",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145741758356,
+      "name": "android-build (admin)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "initialAttempt": {
+    "customerAndroid": "failed while resolving Maven artifacts, including Kotlin stdlib 2.3.0; no app compilation error reported at that point",
+    "dependencyUrlProbeHttpStatus": 200,
+    "action": "Re-ran failed workflow jobs after the first run completed; no dependency version changes"
+  },
+  "artifacts": [
+    {
+      "id": 15941662796,
+      "name": "ataa-customer-preview-apk",
+      "size_in_bytes": 13213139,
+      "reportedDigest": "sha256:79f16cf5efd2e5c9fa463ebcfcef1fdde577134e8371841182e3250dba7326ca",
+      "expired": false,
+      "expires_at": "2026-12-12T16:31:39Z",
+      "downloadPage": "https://github.com/Ammar-Zuhair/Ataa/actions/runs/47541000988/artifacts/15941662796"
+    },
+    {
+      "id": 15941517838,
+      "name": "ataa-admin-preview-apk",
+      "size_in_bytes": 13211022,
+      "reportedDigest": "sha256:0dc575bd8674ef836f6ab93a0d3d11cf80b49610ba14c23f05dac20d8f42becb",
+      "expired": false,
+      "expires_at": "2026-12-12T16:23:31Z",
+      "downloadPage": "https://github.com/Ammar-Zuhair/Ataa/actions/runs/47541000988/artifacts/15941517838"
+    }
+  ],
+  "checksPass": true,
+  "scope": "GitHub CI lint/typecheck/config tests, Expo exports and launch links, web functional/motion checks, repository checks, backend/container smoke, and actual internal Android APK builds. No physical-device, APK binary inspection or FCM-delivery claim."
+}

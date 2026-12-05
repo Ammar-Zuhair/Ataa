@@ -44,4 +44,6 @@ pnpm start
 
 [فحص روابط التشغيل الفعلي](review/expo/startup-checks.json) يشغّل CLI ويفحص رابط Android لـruntime=expo؛ endpoint العام قد يعرض اختيار runtime. [اختبارات الرحلات](review/expo/web-checks.json)، [الإتاحة والحركة على الويب](review/expo/expressive-ui-checks.json)، [اتساق الهيكل](review/expo/structure-checks.json)، و[تدقيق Unprompted](review/expo/refactor-audit.json). تدقيق regex لا يثبت جودة Native؛ فحص هاتف فعلي وTalkBack وfontScale ما زال غير مشغل في هذه المهمة.
 
+نجحت أيضًا مهام GitHub الخمس على المصدر 6c4a3ae، ومنها بناء APK داخلي لكل تطبيق. [تقرير CI وروابط artifacts](review/expo/refactor-ci.json) يسجّل فشل تنزيل Maven في المحاولة الأولى لعطاء ثم نجاح إعادة المهمة دون تغيير الإصدارات. لا ادعاء فحص binary APK أو تشغيله على هاتف في هذه المهمة. جرى التحقق التفاعلي من الطرفية للتطبيقين، وظهرت `Using Expo Go` وتعليمات مسح QR في Expo Go وبروتوكول `exp://`.
+
 الوظائف المذكورة نموذج في الذاكرة. تنفيذ المصادقة والقاعدة والرفع الخاص وRBAC من الخادم في P4، والمال في مراحله وفق الخطة؛ لا API/DB/ledger أو صلاحيات مالية جديدة هنا. لا مفاتيح أو مشاريع Firebase/Expo مختلقة. الروابط المنشورة وتحققها الأحدث في [دليل Expo](EXPO_PREVIEW.md).

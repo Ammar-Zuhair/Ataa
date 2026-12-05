@@ -48,6 +48,7 @@ pnpm start
 - [مصدر عطاء المنشور](review/expo/snack-customer.json) و[مصدر الإدارة](review/expo/snack-admin.json): الملفات والاعتماديات والـcommit وبصمة المصدر واستراتيجية الأصول.
 - [فحص القراءة وAndroid](review/expo/snack-verification.json): تطابق API الصفحة/الهاتف وبصمات المصدر والأصول، واعتماديات Snack، وغياب binary require وlive channel، وmanifest وحزمة Expo وبصمتها.
 - [فحص التنفيذ الرسمي](review/expo/snack-runtime-checks.json): أربع تجارب محفوظة/حية، مع ظهور التطبيقين والخط والشعار ورحلة المساهمة والإيصال وقرار الإدارة ومعلومات الفيديو. اختبار المتصفح المحفوظ يجسر CORS باستجابة API الحقيقية؛ ليس اختبار هاتف.
+- [فحص CI وبناء Android للتطبيقين](review/expo/refactor-ci.json): جميع المهام ناجحة؛ artifacts داخلية محدودة المدة، ولا فحص هاتف مزعوم.
 - [فحص تشغيل CLI](review/expo/startup-checks.json)، [اختبارات الشاشات](review/expo/web-checks.json)، [الحركة والتكبير](review/expo/expressive-ui-checks.json)، و[الهيكل](review/expo/structure-checks.json).
 
 رُوجعت [رئيسية عطاء](review/expo/snack-customer-home.png) و[رئيسية الإدارة](review/expo/snack-admin-home.png) بصريًا. لم يختبر الوكيل QR على هاتف فعلي أو TalkBack أو fontScale Native. نجاح الويب أو manifest لا يغلق هذه الفحوص ولا يثبت التشغيل المالي. تحفظ الروابط السابقة كتاريخ في CHANGELOG؛ استخدم الجدول الحالي لإعادة التجربة.
