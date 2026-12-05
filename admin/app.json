@@ -12,8 +12,12 @@
       "softwareKeyboardLayoutMode": "resize"
     },
     "extra": {
-      "previewOnly": true
-    },
+      "previewOnly": true,
+      "environment": "local",
+      "pushEnabled": false,
+      "eas": {
+        "projectId": "23803ad0-67cc-4d7a-ac1d-f469f01f4e8f"
+      },
     "web": {
       "bundler": "metro"
     }
