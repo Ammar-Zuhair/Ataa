@@ -22,7 +22,7 @@ def button(frame, label):
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path='/usr/bin/chromium', headless=True, args=['--no-sandbox'])
+    browser = p.chromium.launch(**({'executable_path':'/usr/bin/chromium'} if Path('/usr/bin/chromium').exists() else {}), headless=True, args=['--no-sandbox'])
     for app in ['customer', 'admin']:
         record = json.loads((OUT / f'snack-{app}.json').read_text())
         for mode in ['saved', 'live']:

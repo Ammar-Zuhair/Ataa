@@ -11,7 +11,7 @@ errors=[]
 
 
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+    browser=p.chromium.launch(**({'executable_path':'/usr/bin/chromium'} if Path('/usr/bin/chromium').exists() else {}),headless=True,args=['--no-sandbox'])
     customer=browser.new_page(viewport={'width':390,'height':844}, reduced_motion='reduce')
     admin=browser.new_page(viewport={'width':390,'height':844}, reduced_motion='reduce')
     for page,port in [(customer,3010),(admin,3011)]:

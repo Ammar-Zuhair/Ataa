@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-05T12:58:49.627576+00:00",
+  "projects": [
+    {
+      "app": "customer",
+      "package": "org.ataa.customer.dev",
+      "supportsRtl": true,
+      "allowBackup": false,
+      "minSdk": 24,
+      "targetSdk": 36,
+      "compileSdk": 37,
+      "cameraMicrophoneRemoved": true
+    },
+    {
+      "app": "admin",
+      "package": "org.ataa.admin.dev",
+      "supportsRtl": true,
+      "allowBackup": false,
+      "minSdk": 24,
+      "targetSdk": 36,
+      "compileSdk": 37,
+      "cameraMicrophoneRemoved": true
+    }
+  ],
+  "checksPass": true,
+  "scope": "Generated Android manifests and Gradle configuration only; no APK/device/FCM-delivery claim"
+}

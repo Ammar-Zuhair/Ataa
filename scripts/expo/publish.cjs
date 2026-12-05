@@ -44,7 +44,14 @@ for (const file of ['src/tokens.json','src/fixtures.json','src/screens.json']) {
 files['src/assets.js'] = { type:'CODE', contents:'export default '+JSON.stringify(assetSources)+';\nexport const notoSansArabicLicense = '+JSON.stringify(fs.readFileSync(path.join(root,'assets/OFL.txt'),'utf8'))+';\n' };
 if (Object.values(files).some(file => file.type !== 'CODE') || Object.values(files).some(file => /require\([\"']\.\.\/assets\//.test(file.contents))) throw new Error('Binary require or raw asset in Snack files');
 const pkg = JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
-const deps = Object.fromEntries(Object.entries(pkg.dependencies).filter(([name]) => !['expo','react','react-native','react-dom','react-native-web'].includes(name)).map(([name,version]) => [name,{ version }]));
+const importedPackages = new Set();
+for (const file of Object.values(files)) {
+  for (const match of file.contents.matchAll(/(?:from\s*|require\()\s*['"]([^'"]+)['"]/g)) {
+    const imported = match[1];
+    if (!imported.startsWith('.')) importedPackages.add(imported.startsWith('@') ? imported.split('/').slice(0,2).join('/') : imported.split('/')[0]);
+  }
+}
+const deps = Object.fromEntries(Object.entries(pkg.dependencies).filter(([name]) => importedPackages.has(name) && !['expo','react','react-native','react-dom','react-native-web'].includes(name)).map(([name,version]) => [name,{ version }]));
 const sourceHash=crypto.createHash('sha256').update(JSON.stringify(files)).digest('hex');
 const snack = new Snack({ sdkVersion:'58.0.0', name:app === 'customer' ? 'عطاء — معاينة العميل' : 'عطاء — معاينة الإدارة', description:'Ataa synthetic preview; no real donations, OTP or backend connection. Canonical source: github.com/Ammar-Zuhair/Ataa ('+app+').', files, dependencies:deps, online:false, previewTimeout:1000 });
 const timeout=setTimeout(()=>{ console.error('Snack request exceeded 55 seconds'); process.exit(1); },55000);

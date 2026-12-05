@@ -3,19 +3,19 @@
   "projects": [
     {
       "name": "customer",
-      "localImportsChecked": 8,
+      "localImportsChecked": 10,
       "package": "ataa-customer",
       "separateLockfile": true
     },
     {
       "name": "admin",
-      "localImportsChecked": 8,
+      "localImportsChecked": 10,
       "package": "ataa-admin",
       "separateLockfile": true
     },
     {
       "name": "backend",
-      "localImportsChecked": 0,
+      "localImportsChecked": 3,
       "package": "ataa-backend",
       "separateLockfile": true
     }

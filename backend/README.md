@@ -19,3 +19,7 @@ pnpm test
 الاختبار يحتاج ناتج `pnpm build`، ويشغل نسخة معزولة على 4001 ويتحقق من health ومن عدم وجود endpoint مالي. `pnpm dev` يراقب JavaScript المبني؛ نفذ `pnpm build` بعد تعديل TypeScript، أو استعمل `pnpm exec tsc --watch` في طرفية أخرى.
 
 لنقل الخادم انسخ المجلد وحده عدا node_modules/dist. التطبيقان قابلان للمعاينة دون تشغيله؛ الربط الحقيقي والـAuth والمال في مراحل التنفيذ التالية ضمن الخطة، بعد قراراتها وفحوصها.
+
+## أساس P3
+
+readConfig يتحقق من APP_ENV/HOST/PORT/CORS_ORIGINS. config templates في .env.example؛ GET /health وGET /health/ready يمثلان العملية فقط، وكل capabilities المالية/السحابية false. الأخطاء منقحة مع X-Request-Id، والسجلات لا تتضمن headers/body/query. [OpenAPI الأساس](openapi.json)، و[دليل التشغيل والـDocker](../docs/p3/SETUP.md). Docker غير root، ولا قاعدة أو Auth أو خدمات مالية مهيأة.

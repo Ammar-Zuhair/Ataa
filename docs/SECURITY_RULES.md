@@ -1,6 +1,6 @@
 # قواعد الأمان والصلاحيات
 
-الحالة: متطلبات وضوابط تصميم؛ لم تطبق بعد. المرجع [القرارات](ARCHITECTURE_DECISIONS.md) و[المخطط](DATABASE_SCHEMA.md).
+الحالة: ضوابط المال/الهوية/التخزين تصميم مستهدف؛ P3 نفذت تحقق config وCORS وrequest IDs وسجلات محدودة الحقول وأخطاء منقحة وكشف أنماط/ملفات أسرار. لا تثبت هذه الفحوص تنفيذ Auth/RLS/مال أو صحة كل سر ممكن. المرجع [القرارات](ARCHITECTURE_DECISIONS.md) و[المخطط](DATABASE_SCHEMA.md).
 
 [ROLE_PERMISSION_MATRIX.md](ROLE_PERMISSION_MATRIX.md) هي مصفوفة المنح والقيود التفصيلية الحالية، و[STATE_TRANSITIONS.md](STATE_TRANSITIONS.md) يحدد صلاحية كل انتقال. الجدول المختصر أدناه لا يوسّع منح المصفوفة.
 

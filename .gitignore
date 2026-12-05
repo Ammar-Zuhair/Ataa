@@ -9,3 +9,15 @@ dist/
 coverage/
 test-results/
 .DS_Store
+android/
+ios/
+.gradle/
+*.jks
+*.keystore
+*.p12
+*.pfx
+google-services.json
+GoogleService-Info.plist
+credentials.json
+*.apk
+*.aab

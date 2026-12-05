@@ -4,3 +4,10 @@ dist/
 .env
 .env.*
 !.env.example
+android/
+ios/
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+credentials.json

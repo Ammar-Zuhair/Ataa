@@ -14,7 +14,7 @@ def pulse(page):
 
 
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+    browser=p.chromium.launch(**({'executable_path':'/usr/bin/chromium'} if Path('/usr/bin/chromium').exists() else {}),headless=True,args=['--no-sandbox'])
     for app,port in [('customer',3010),('admin',3011)]:
         page=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
         page.goto(f'http://127.0.0.1:{port}')

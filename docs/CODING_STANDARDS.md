@@ -32,4 +32,4 @@ migrations append-only بعد التطبيق، قابلة لبناء البيئ�
 
 كل تغيير مرئي، بما فيه الإصلاحات والشاشات اللاحقة، يرجع إلى DESIGN.md وdocs/design/SKILLS_SETUP.md ويستخدم المهارات المثبتة المناسبة. تؤخذ RNR primitives بعد تخصيصها للهوية في packages/ui، ولا تنسخ واجهات/مزود Auth من blocks جاهزة. تعليمات DOM/CSS والـtracking اللاتيني لا تنقل حرفياً للعربية أو Native؛ فحوص native و48dp وTalkBack فعلية عند توفر التطبيق، ولا تعوضها درجة أداة ثابتة. حفظ الفصل بين funding وfulfillment وبين الإيصالات الخاصة وإثبات التنفيذ العام إلزامي.
 
-كل تغيير مرتبط بمتطلب ومعيار قبول. توثق DB/API حين يتغيران ويحدث PROGRESS/CHANGELOG/KNOWN_ISSUES وADR عند الحاجة. لا ملف فارغ أو TODO على أنه مخرج مكتمل. أدوات lint/format ومدير الحزم تعتمد عند P3، ولا توجد أوامر npm test قابلة للتشغيل حالياً.
+كل تغيير مرتبط بمتطلب ومعيار قبول. توثق DB/API حين يتغيران ويحدث PROGRESS/CHANGELOG/KNOWN_ISSUES وADR عند الحاجة. لا ملف فارغ أو TODO على أنه مخرج مكتمل. في P3 اعتُمد pnpm11.25.0 وESLint10.16.0/typescript-eslint8.74.0 و.editorconfig. أوامر run lint وtypecheck وtest مستقلة داخل كل مشروع، دون فرض إعادة تنسيق الواجهة المقبولة.

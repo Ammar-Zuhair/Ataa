@@ -4,6 +4,10 @@
 
 الصلاحيات التفصيلية في [ROLE_PERMISSION_MATRIX.md](ROLE_PERMISSION_MATRIX.md)، وانتقالات الأوامر في [STATE_TRANSITIONS.md](STATE_TRANSITIONS.md)؛ لا يسمح endpoint عام بتجاوزهما.
 
+## منفذ في P3 فقط
+
+`GET /health` لحياة العملية، و`GET /health/ready` لأساس العملية مع capabilities معطلة صراحة. [عقد الأساس](../backend/openapi.json) لا يضم مسارات مالية. الأخطاء العامة `{error:{code,message,request_id}}` ومعرف X-Request-Id، وJSON بحد32KiB. لا bodies/headers/query أو أسرار موارد مجهولة في السجلات. بقية المسارات أدناه مواصفات مستقبلية غير منفذة.
+
 ## القواعد المشتركة المقترحة
 
 - Bearer access token موثق من Supabase Auth للحسابات؛ قدرة ضيف/جلسة scoped معتمدة وفق ADR-008/014. المرجع العام والهاتف ليسا اعتماداً.

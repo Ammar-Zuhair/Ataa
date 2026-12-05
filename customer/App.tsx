@@ -4,7 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as Clipboard from 'expo-clipboard';
 import fixtures from './src/fixtures.json';
 import screenMetadata from './src/screens.json';
-import { Button, Card, CampaignArt, CustomerWelcome, HumanNote, JourneySteps, Choice, Copy, Field, IntroVideo, KeyValue, Money, Notice, PreviewRoot, Section, Shell, Summary, Tab, useNavigation, type Mode, type Campaign } from './src/ui';
+import { Button, Card, CampaignArt, CustomerWelcome, HumanNote, JourneySteps, Choice, Copy, Field, IntroVideo, KeyValue, Money, Notice, PreviewRoot, Section, Shell, Summary, Tab, useNavigation, type Mode } from './src/ui';
 
 type RequestStatus = 'awaiting_receipt' | 'under_review' | 'approved' | 'rejected' | 'cancelled';
 type Request = { reference: string; amount: string; campaignId: string; status: RequestStatus; late: boolean; method: string; recipient: string; };

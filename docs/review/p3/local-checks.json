@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-12-05T13:02:05.238442+00:00",
+  "projects": {
+    "customer": {
+      "lint": "passed",
+      "typecheck": "passed",
+      "tests": 4,
+      "expoInstallCheck": "passed",
+      "cngAndroid": "passed",
+      "exports": [
+        {
+          "platform": "ios",
+          "files": [
+            "index-4b24c480af1395e7d8ccd7a6e47e4ec8.hbc"
+          ]
+        },
+        {
+          "platform": "android",
+          "files": [
+            "index-6fbfbeab6432eb516fa643287ce0e6b1.hbc"
+          ]
+        },
+        {
+          "platform": "web",
+          "files": [
+            "index-76d6e7a1f3a8f6a47603a4f0e49bcdab.js"
+          ]
+        }
+      ],
+      "packageSha256": "432c7df043c0e211b9bff2908cb4f2454345448da658abeee895b4138aa1ea4f"
+    },
+    "admin": {
+      "lint": "passed",
+      "typecheck": "passed",
+      "tests": 4,
+      "expoInstallCheck": "passed",
+      "cngAndroid": "passed",
+      "exports": [
+        {
+          "platform": "ios",
+          "files": [
+            "index-d62dea3f4560d1955336dbc610344a9a.hbc"
+          ]
+        },
+        {
+          "platform": "android",
+          "files": [
+            "index-97de9ab8299885724f45b7f5fb7fcd1d.hbc"
+          ]
+        },
+        {
+          "platform": "web",
+          "files": [
+            "index-320c323036e1c9f5e2905f23b7e35517.js"
+          ]
+        }
+      ],
+      "packageSha256": "c2446edbdb32f6cd7cddf85688e9b19e8b8251acff2bfc1cfc048f4d57ba86c7"
+    },
+    "backend": {
+      "lint": "passed",
+      "typecheck": "passed",
+      "tests": 2,
+      "packageSha256": "5b45e52f3f141db86c17cf1a1fcbf90461e8be6e803424e9a0bd6e020ebfcd9f"
+    }
+  },
+  "uploadTransportSpike": "1 passed; loopback synthetic PNG, hash/limit/type/private GET/overwrite checks",
+  "secretScanner": "passed; detector regression test passed",
+  "workflowSyntaxAndPins": "passed; remote execution pending",
+  "localAndroidApk": "blocked: Cloud 8GB Docker/VFS storage exhausted while provisioning toolchain; generated projects passed",
+  "localDockerImage": "blocked: Cloud Docker/VFS storage exhausted during image build; runtime/source tests passed",
+  "physicalDevice": "not_run",
+  "fcmDelivery": "blocked: owner confirmed projects are not ready; no fake credentials or success",
+  "scope": "P3 local technical foundation; not DB/Auth/RLS/financial or full phase/device acceptance",
+  "webRegression": "passed: 25 screens across widths and guest/admin flows; reduced/finite/manual motion checks"
+}

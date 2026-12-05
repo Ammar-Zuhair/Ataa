@@ -1,0 +1,62 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ATAA P3 foundation API",
+    "version": "0.1.0",
+    "description": "Health endpoints only. No financial, authentication or storage API is implemented."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Process alive; financialApi remains false"
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "foundationReady",
+        "responses": {
+          "200": {
+            "description": "Foundation process only; database, authentication, storage, push and financialApi are false"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PublicError": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "request_id"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

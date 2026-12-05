@@ -1,0 +1,121 @@
+name: Project checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: backend/pnpm-lock.yaml
+      - run: pnpm --dir backend install --frozen-lockfile
+      - run: pnpm --dir backend run lint && pnpm --dir backend typecheck && pnpm --dir backend test
+      - run: node --test scripts/spikes/upload-spike.test.mjs
+      - run: docker build -t ataa-backend:ci backend
+      - name: Smoke test production dependency image
+        run: |
+          docker run --rm -d --name ataa-backend-ci -p 127.0.0.1:4000:4000 ataa-backend:ci
+          trap 'docker stop ataa-backend-ci' EXIT
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --fail --silent http://127.0.0.1:4000/health/ready > /tmp/ataa-ready.json; then break; fi
+            sleep 1
+          done
+          python3 -c 'import json; r=json.load(open("/tmp/ataa-ready.json")); assert r["scope"]=="foundation-process-only" and not any(r["capabilities"].values())'
+
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: |
+            customer/pnpm-lock.yaml
+            admin/pnpm-lock.yaml
+      - name: Install and verify independent apps
+        env:
+          CI: '1'
+        run: |
+          for project in customer admin; do
+            pnpm --dir "$project" install --frozen-lockfile
+            pnpm --dir "$project" run lint
+            pnpm --dir "$project" typecheck
+            pnpm --dir "$project" test
+            pnpm --dir "$project" exec expo install --check
+            pnpm --dir "$project" prebuild:android
+            pnpm --dir "$project" exec expo export --platform all --max-workers 2
+          done
+      - run: python3 scripts/quality/check_native_projects.py
+      - name: Install browser test tools
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Test native web previews and motion
+        run: python3 scripts/quality/check_web_previews.py
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 scripts/quality/test_scan_secrets.py && python3 scripts/quality/scan_secrets.py
+      - run: python3 scripts/design/check_expo_structure.py && python3 scripts/design/check_documents.py && python3 scripts/design/check_expressive_contrast.py
+  android-build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [customer, admin]
+    env:
+      APP_VARIANT: preview
+      EXPO_PUBLIC_APP_ENV: staging
+      EXPO_PUBLIC_ENABLE_PUSH: 'false'
+      CI: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: ${{ matrix.project }}/pnpm-lock.yaml
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: pnpm --dir "${{ matrix.project }}" install --frozen-lockfile
+      - name: Prepare Android SDK
+        run: sdkmanager 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006'
+      - run: pnpm --dir "${{ matrix.project }}" prebuild:android
+      - name: Build self-contained internal APK
+        working-directory: ${{ matrix.project }}/android
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --max-workers=2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ataa-${{ matrix.project }}-preview-apk
+          path: ${{ matrix.project }}/android/app/build/outputs/apk/release/*.apk
+          retention-days: 7
+          if-no-files-found: error

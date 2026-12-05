@@ -84,3 +84,8 @@ local وstaging وproduction مستقلة؛ بيانات اصطناعية فقط
 ## تنظيم المستودع الحالي
 
 طلب صاحب المشروع customer وadmin وbackend في الجذر، وقابلية نقل كل مجلد مستقلاً، وفق ADR-021. لكل مشروع حزم وlockfile، ولا اعتماد runtime على مجلد شقيق أو packages/ui. ملف [EXPO_PREVIEW](EXPO_PREVIEW.md) يميز هذه المعاينات من حدود الخادم المالي المصمم أعلاه.
+
+
+## أساس P3 المنفذ
+
+إعداد Native/CNG/EAS وهويات development/preview، config/FCM gates دون ربط في الواجهة، وخادم health/ready/errors/logging منقح، وspike رفع HTTP اصطناعي وlint/tests/CI. [مراجعة P3](P3_REVIEW.md) تفصل نتائج البناء الفعلية عن فحوص المشاريع الخارجية والجهاز. المعمارية المالية أعلاه هدف المراحل التالية؛ لا DB/Auth/RLS/Storage أو API مالي عامل.
