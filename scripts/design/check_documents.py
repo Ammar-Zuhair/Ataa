@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -88,7 +89,7 @@ for fg,bg,threshold in pairs:
 (ROOT / 'docs/review/expo/contrast.json').write_text(json.dumps({'scope':'P2 static opaque token pairs, standard WCAG relative luminance; not photographic or native overlay contrast','pairs':contrast_rows,'checksPass':all(r['pass'] for r in contrast_rows)},indent=2))
 
 font = ROOT / 'docs/design/assets/fonts/NotoSansArabic.ttf'
-report={'date':'2026-12-04','scope':'Current repository documentation, P2 source preservation and static tokens; not runtime product security',
+report={'date':datetime.now(timezone.utc).date().isoformat(), 'timezone':'UTC','scope':'Current repository documentation, P2 source preservation and static tokens; not runtime product security',
         'baselineFiles':len(inventory['files']),'markdownFiles':len(markdown),'jsonFiles':len(json_files),
         'localLinks':links,'screens':len(screens),'originalFilesPreserved':len(preserve),'contrastPairs':len(pairs),
         'font':{'source':'https://github.com/google/fonts/tree/main/ofl/notosansarabic','bytes':font.stat().st_size,'sha256':hashlib.sha256(font.read_bytes()).hexdigest(),'license':'SIL Open Font License 1.1'},
