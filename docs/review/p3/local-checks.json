@@ -68,9 +68,10 @@
   "secretScanner": "passed; detector regression test passed",
   "workflowSyntaxAndPins": "passed; remote execution pending",
   "localAndroidApk": "blocked: Cloud 8GB Docker/VFS storage exhausted while provisioning toolchain; generated projects passed",
-  "localDockerImage": "blocked: Cloud Docker/VFS storage exhausted during image build; runtime/source tests passed",
+  "localDockerImage": "passed after reducing image layers; non-root node container served /health/ready with all production capabilities false",
   "physicalDevice": "not_run",
   "fcmDelivery": "blocked: owner confirmed projects are not ready; no fake credentials or success",
   "scope": "P3 local technical foundation; not DB/Auth/RLS/financial or full phase/device acceptance",
-  "webRegression": "passed: 25 screens across widths and guest/admin flows; reduced/finite/manual motion checks"
+  "webRegression": "passed: 25 screens across widths and guest/admin flows; reduced/finite/manual motion checks",
+  "snackPublisherCheck": "both --check runs passed with runtime imports only; no new snapshots published"
 }
