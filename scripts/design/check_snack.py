@@ -73,7 +73,12 @@ for app in ['customer', 'admin']:
     assert json.loads(asset_module.split('export default ', 1)[1].split(';\n', 1)[0]) == record['assetSources']
     license_text = json.loads(asset_module.split('export const notoSansArabicLicense = ', 1)[1].rstrip(';\n'))
     assert license_text == (ROOT / app / 'assets/OFL.txt').read_text()
-    for name in ['expo-video', 'expo-image-picker', 'expo-clipboard', 'expo-status-bar', 'expo-linear-gradient']:
+    # SDK-bundled font/icons/safe-area modules do not receive Snackager handles.
+    expected_dependencies = ['expo-video', 'expo-status-bar', 'expo-linear-gradient']
+    for name in ['expo-font', 'react-native-safe-area-context', '@expo/vector-icons']:
+        assert snack['dependencies'][name]['version'] == record['dependencies'][name]['version']
+    if app == 'customer': expected_dependencies += ['expo-image-picker', 'expo-clipboard']
+    for name in expected_dependencies:
         assert snack['dependencies'][name].get('handle'), f'Unresolved dependency: {name}'
 
     assets = []

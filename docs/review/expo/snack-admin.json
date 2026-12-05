@@ -1,24 +1,24 @@
 {
   "app": "admin",
   "sdk": "58.0.0",
-  "id": "Re6__GdNYOs_ru5fXlLC8",
-  "url": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=Re6__GdNYOs_ru5fXlLC8",
-  "hashId": "Re6__GdNYOs_ru5fXlLC8",
-  "snackId": "d2abfd98-01cb-499b-a6f5-ea06140da1ac",
-  "sourceCommit": "5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1",
-  "sourceHash": "94dc1d8107c63714ea838b29a079b7b06c841cd249ed837d790dd0507cb9f51b",
+  "id": "54xLyVPbqTGQEE6KJnZ5i",
+  "url": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=54xLyVPbqTGQEE6KJnZ5i",
+  "hashId": "54xLyVPbqTGQEE6KJnZ5i",
+  "snackId": "12d56683-f797-4033-87fb-0d0dd32da0bd",
+  "sourceCommit": "6c4a3aeb344959447d5caad30e284aff169c8946",
+  "sourceHash": "a837a30182ea9d7faaf60e32988f20a0b8064d8336a17efe927a36866ee87f85",
   "assetSources": {
     "icon": {
-      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/admin/assets/icon.jpg"
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/6c4a3aeb344959447d5caad30e284aff169c8946/admin/assets/icon.jpg"
     },
     "intro": {
-      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/admin/assets/intro.mp4"
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/6c4a3aeb344959447d5caad30e284aff169c8946/admin/assets/intro.mp4"
     },
     "font": {
-      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/admin/assets/NotoSansArabic.ttf"
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/6c4a3aeb344959447d5caad30e284aff169c8946/admin/assets/NotoSansArabic.ttf"
     }
   },
-  "assetLicenseUrl": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/admin/assets/OFL.txt",
+  "assetLicenseUrl": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/6c4a3aeb344959447d5caad30e284aff169c8946/admin/assets/OFL.txt",
   "assetStrategy": "URI objects; no binary require() or Snack ASSET files",
   "publishedFromBranch": "main",
   "dependencies": {
@@ -26,27 +26,9 @@
       "version": "^15.1.1",
       "wantedVersion": "^15.0.2"
     },
-    "expo-clipboard": {
-      "version": "58.0.4",
-      "wantedVersion": "~58.0.4",
-      "handle": "snackager-1/expo-clipboard@58.0.4",
-      "peerDependencies": {
-        "expo": "*",
-        "react": "*",
-        "react-native": "*"
-      }
-    },
     "expo-font": {
       "version": "58.0.12",
       "wantedVersion": "~58.0.12"
-    },
-    "expo-image-picker": {
-      "version": "58.0.10",
-      "wantedVersion": "~58.0.10",
-      "handle": "snackager-1/expo-image-picker@58.0.10",
-      "peerDependencies": {
-        "expo": "*"
-      }
     },
     "expo-linear-gradient": {
       "version": "~58.0.4",
@@ -86,13 +68,58 @@
   "missingDependencies": {},
   "sourceFiles": [
     "App.js",
-    "src/ui.js",
-    "src/tokens.js",
+    "src/features/session/AdminPreviewProvider.js",
     "src/fixtures.js",
+    "src/ui/index.js",
+    "src/ui/ActionTile.js",
+    "src/ui/Copy.js",
+    "src/ui/styles.js",
+    "src/ui/theme.js",
+    "src/tokens.js",
+    "src/ui/Icon.js",
+    "src/ui/AdminOverview.js",
+    "src/ui/Button.js",
+    "src/ui/CampaignArt.js",
+    "src/ui/Card.js",
+    "src/ui/Money.js",
+    "src/ui/Progress.js",
+    "src/ui/PulseDot.js",
+    "src/ui/contexts.js",
+    "src/ui/Choice.js",
+    "src/ui/CustomerWelcome.js",
+    "src/ui/Field.js",
+    "src/ui/HumanNote.js",
+    "src/ui/IntroVideo.js",
+    "src/ui/JourneySteps.js",
+    "src/ui/KeyValue.js",
+    "src/ui/Notice.js",
+    "src/ui/PreviewRoot.js",
+    "src/ui/Section.js",
+    "src/ui/Shell.js",
+    "src/ui/Summary.js",
+    "src/ui/Tab.js",
+    "src/ui/useNavigation.js",
+    "src/features/session/model.js",
+    "src/navigation/AdminNavigator.js",
     "src/screens.js",
+    "src/screens/AuditScreen.js",
+    "src/features/forms/useAdminForm.js",
+    "src/screens/CampaignEditorScreen.js",
+    "src/screens/CampaignsScreen.js",
+    "src/screens/DashboardScreen.js",
+    "src/screens/ExecutionProofScreen.js",
+    "src/screens/PaymentMethodScreen.js",
+    "src/screens/ReceiptReviewScreen.js",
+    "src/screens/ReopenCampaignScreen.js",
+    "src/screens/ReportsScreen.js",
+    "src/screens/ReversalScreen.js",
+    "src/screens/ReviewQueueScreen.js",
+    "src/screens/ScreenPicker.js",
+    "src/screens/StaffLoginScreen.js",
+    "src/screens/StaffScreen.js",
     "src/assets.js"
   ],
-  "createdAt": "2026-12-05T01:20:00.621Z",
+  "createdAt": "2026-12-05T16:16:38.361Z",
   "userAuthorization": "2026-12-05: explicit approval to publish the preview code and required assets to Expo Snack",
-  "supersedesSnapshot": "pk4bgIZWfJno8r-TSCkZ1"
+  "supersedesSnapshot": "Re6__GdNYOs_ru5fXlLC8"
 }

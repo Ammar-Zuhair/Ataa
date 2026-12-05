@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-05T01:20:33.935599+00:00",
+  "checkedAt": "2026-12-05T16:18:31.718218+00:00",
   "sdk": "58.0.0",
   "apps": [
     {
       "app": "customer",
-      "pageUrl": "https://snack.expo.dev/IEFyegcz1FV_OxuBOe9Gz",
-      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=IEFyegcz1FV_OxuBOe9Gz",
-      "snapshotId": "IEFyegcz1FV_OxuBOe9Gz",
+      "pageUrl": "https://snack.expo.dev/_jv6BVzAxWFk9dKxhsaxi",
+      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=_jv6BVzAxWFk9dKxhsaxi",
+      "snapshotId": "_jv6BVzAxWFk9dKxhsaxi",
       "pageStatus": 200,
       "sourceHashMatches": true,
       "dependencyHandlesVerified": true,
@@ -46,9 +46,9 @@
     },
     {
       "app": "admin",
-      "pageUrl": "https://snack.expo.dev/Re6__GdNYOs_ru5fXlLC8",
-      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=Re6__GdNYOs_ru5fXlLC8",
-      "snapshotId": "Re6__GdNYOs_ru5fXlLC8",
+      "pageUrl": "https://snack.expo.dev/54xLyVPbqTGQEE6KJnZ5i",
+      "expoGoUrl": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=54xLyVPbqTGQEE6KJnZ5i",
+      "snapshotId": "54xLyVPbqTGQEE6KJnZ5i",
       "pageStatus": 200,
       "sourceHashMatches": true,
       "dependencyHandlesVerified": true,

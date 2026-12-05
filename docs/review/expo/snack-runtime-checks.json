@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-05T01:20:56.958342+00:00",
+  "checkedAt": "2026-12-05T16:17:50.097804+00:00",
   "checks": [
     {
       "app": "customer",
       "mode": "saved",
-      "snapshotId": "IEFyegcz1FV_OxuBOe9Gz",
+      "snapshotId": "_jv6BVzAxWFk9dKxhsaxi",
       "startup": "passed",
       "arabicFontLoaded": true,
       "iconLoaded": true,
@@ -15,7 +15,7 @@
     {
       "app": "customer",
       "mode": "live",
-      "snapshotId": "IEFyegcz1FV_OxuBOe9Gz",
+      "snapshotId": "_jv6BVzAxWFk9dKxhsaxi",
       "startup": "passed",
       "arabicFontLoaded": true,
       "iconLoaded": true,
@@ -26,7 +26,7 @@
     {
       "app": "admin",
       "mode": "saved",
-      "snapshotId": "Re6__GdNYOs_ru5fXlLC8",
+      "snapshotId": "54xLyVPbqTGQEE6KJnZ5i",
       "startup": "passed",
       "arabicFontLoaded": true,
       "iconLoaded": true,
@@ -37,7 +37,7 @@
     {
       "app": "admin",
       "mode": "live",
-      "snapshotId": "Re6__GdNYOs_ru5fXlLC8",
+      "snapshotId": "54xLyVPbqTGQEE6KJnZ5i",
       "startup": "passed",
       "arabicFontLoaded": true,
       "iconLoaded": true,

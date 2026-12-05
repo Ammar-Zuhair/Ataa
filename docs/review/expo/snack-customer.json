@@ -1,24 +1,24 @@
 {
   "app": "customer",
   "sdk": "58.0.0",
-  "id": "IEFyegcz1FV_OxuBOe9Gz",
-  "url": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=IEFyegcz1FV_OxuBOe9Gz",
-  "hashId": "IEFyegcz1FV_OxuBOe9Gz",
-  "snackId": "e4c0467b-8f9b-4788-8423-4306259f2f75",
-  "sourceCommit": "5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1",
-  "sourceHash": "d023568f2a2f297f2d807d2a296337603058bfce34e409cf5ad021f9189480af",
+  "id": "_jv6BVzAxWFk9dKxhsaxi",
+  "url": "exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=_jv6BVzAxWFk9dKxhsaxi",
+  "hashId": "_jv6BVzAxWFk9dKxhsaxi",
+  "snackId": "8c55d09a-7f73-428d-8395-bba9aae2bb3a",
+  "sourceCommit": "6c4a3aeb344959447d5caad30e284aff169c8946",
+  "sourceHash": "50c753fff57ccb7c3e2482d5924ab7f8d1cda81cc45d4cbec3c5d7094b27f53b",
   "assetSources": {
     "icon": {
-      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/customer/assets/icon.jpg"
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/6c4a3aeb344959447d5caad30e284aff169c8946/customer/assets/icon.jpg"
     },
     "intro": {
-      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/customer/assets/intro.mp4"
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/6c4a3aeb344959447d5caad30e284aff169c8946/customer/assets/intro.mp4"
     },
     "font": {
-      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/customer/assets/NotoSansArabic.ttf"
+      "uri": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/6c4a3aeb344959447d5caad30e284aff169c8946/customer/assets/NotoSansArabic.ttf"
     }
   },
-  "assetLicenseUrl": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/5a6c82ae9b1985ea4ba30d93620e8ee1a6adced1/customer/assets/OFL.txt",
+  "assetLicenseUrl": "https://raw.githubusercontent.com/Ammar-Zuhair/Ataa/6c4a3aeb344959447d5caad30e284aff169c8946/customer/assets/OFL.txt",
   "assetStrategy": "URI objects; no binary require() or Snack ASSET files",
   "publishedFromBranch": "main",
   "dependencies": {
@@ -86,13 +86,57 @@
   "missingDependencies": {},
   "sourceFiles": [
     "App.js",
-    "src/ui.js",
-    "src/tokens.js",
+    "src/features/donations/DonationFlowProvider.js",
     "src/fixtures.js",
+    "src/ui/index.js",
+    "src/ui/ActionTile.js",
+    "src/ui/Copy.js",
+    "src/ui/styles.js",
+    "src/ui/theme.js",
+    "src/tokens.js",
+    "src/ui/Icon.js",
+    "src/ui/AdminOverview.js",
+    "src/ui/Button.js",
+    "src/ui/CampaignArt.js",
+    "src/ui/Card.js",
+    "src/ui/Money.js",
+    "src/ui/Progress.js",
+    "src/ui/PulseDot.js",
+    "src/ui/contexts.js",
+    "src/ui/Choice.js",
+    "src/ui/CustomerWelcome.js",
+    "src/ui/Field.js",
+    "src/ui/HumanNote.js",
+    "src/ui/IntroVideo.js",
+    "src/ui/JourneySteps.js",
+    "src/ui/KeyValue.js",
+    "src/ui/Notice.js",
+    "src/ui/PreviewRoot.js",
+    "src/ui/Section.js",
+    "src/ui/Shell.js",
+    "src/ui/Summary.js",
+    "src/ui/Tab.js",
+    "src/ui/useNavigation.js",
+    "src/features/donations/model.js",
+    "src/navigation/PublicNavigator.js",
     "src/screens.js",
+    "src/screens/AccountScreen.js",
+    "src/screens/CampaignDetailsScreen.js",
+    "src/screens/CampaignUpdatesScreen.js",
+    "src/screens/DonateScreen.js",
+    "src/features/donations/useCreateRequest.js",
+    "src/screens/HomeScreen.js",
+    "src/screens/IntroScreen.js",
+    "src/screens/LateTransferScreen.js",
+    "src/screens/ReceiptScreen.js",
+    "src/screens/ScreenPicker.js",
+    "src/screens/SharingScreen.js",
+    "src/screens/TrackingScreen.js",
+    "src/screens/TrackingSupportScreen.js",
+    "src/screens/TransferInstructionsScreen.js",
     "src/assets.js"
   ],
-  "createdAt": "2026-12-05T01:19:58.093Z",
+  "createdAt": "2026-12-05T16:16:19.122Z",
   "userAuthorization": "2026-12-05: explicit approval to publish the preview code and required assets to Expo Snack",
-  "supersedesSnapshot": "yCA9xjCHB8HZCzRHbBM4D"
+  "supersedesSnapshot": "IEFyegcz1FV_OxuBOe9Gz"
 }
