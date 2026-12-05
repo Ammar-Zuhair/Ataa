@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "scope": "React Native Web exports; native Android build/device/TalkBack not tested here",
   "checks": [
     {

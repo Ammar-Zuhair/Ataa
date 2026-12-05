@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-05T01:19:20.019308+00:00",
+  "projects": [
+    {
+      "app": "customer",
+      "typecheck": "passed",
+      "expoInstallCheck": "passed",
+      "exports": [
+        {
+          "platform": "android",
+          "path": "customer/dist/_expo/static/js/android/index-6fbfbeab6432eb516fa643287ce0e6b1.hbc",
+          "bytes": 1681286,
+          "sha256": "761d829f4ab8454faf7fa3186fa3d9ca45357af9b318110a06518e88e93c102e"
+        },
+        {
+          "platform": "ios",
+          "path": "customer/dist/_expo/static/js/ios/index-4b24c480af1395e7d8ccd7a6e47e4ec8.hbc",
+          "bytes": 1676282,
+          "sha256": "84e68f7fdcc2b7be80a8bcf04f8537bee386e504bf9690a182be4b3711f89fca"
+        },
+        {
+          "platform": "web",
+          "path": "customer/dist/_expo/static/js/web/index-76d6e7a1f3a8f6a47603a4f0e49bcdab.js",
+          "bytes": 743106,
+          "sha256": "185e2aaf64cb9d98faa515ea06046b029c18af3cf4662c30224e1e605350f919"
+        }
+      ],
+      "sourceFiles": {
+        "customer/App.tsx": "23d484eb76e9cb11523c4f62b42e943a7f7b4373e7dba4f045a9ca4dceb8df9a",
+        "customer/src/ui.tsx": "ba01aaa3749ea303422d51155be5929b3707d7f37d381cbe995e8b0a911e6938",
+        "customer/src/tokens.json": "b9c91fc7059005c5c66b4099ddeb5cb6a411fa499c2c914a5163c810f7f568e8"
+      }
+    },
+    {
+      "app": "admin",
+      "typecheck": "passed",
+      "expoInstallCheck": "passed",
+      "exports": [
+        {
+          "platform": "android",
+          "path": "admin/dist/_expo/static/js/android/index-97de9ab8299885724f45b7f5fb7fcd1d.hbc",
+          "bytes": 1673018,
+          "sha256": "8f887dfafff3babc3a93453e9072439d83ba58d79042286cae302824aef95c02"
+        },
+        {
+          "platform": "ios",
+          "path": "admin/dist/_expo/static/js/ios/index-d62dea3f4560d1955336dbc610344a9a.hbc",
+          "bytes": 1667941,
+          "sha256": "0ec79cb81cf8f7d83c0b53daca78da12637efd212417b805e14da0162e5497c1"
+        },
+        {
+          "platform": "web",
+          "path": "admin/dist/_expo/static/js/web/index-320c323036e1c9f5e2905f23b7e35517.js",
+          "bytes": 738962,
+          "sha256": "fe1a0d3db7f5b96148456c936902bb4025e368cb4e6950e3abef847abcdd74aa"
+        }
+      ],
+      "sourceFiles": {
+        "admin/App.tsx": "4e641117991c226a9506ba266db27c01b56b232e8b08fd47a95493b6f1faf843",
+        "admin/src/ui.tsx": "ba01aaa3749ea303422d51155be5929b3707d7f37d381cbe995e8b0a911e6938",
+        "admin/src/tokens.json": "b9c91fc7059005c5c66b4099ddeb5cb6a411fa499c2c914a5163c810f7f568e8"
+      }
+    }
+  ],
+  "checksPass": true,
+  "androidApk": "not_run",
+  "physicalDevice": "not_run",
+  "talkBack": "not_run"
+}

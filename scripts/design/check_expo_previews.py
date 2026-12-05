@@ -1,5 +1,6 @@
 """Exercise the independently exported RN Web previews; not a substitute for Expo Go/device tests."""
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -115,6 +116,6 @@ with sync_playwright() as p:
     passed('25 screens across 320/390/800 landscape: no horizontal page overflow or JS runtime errors')
     browser.close()
 
-result={'date':'2026-12-04','scope':'React Native Web exports; native Android build/device/TalkBack not tested here','checks':checks,'runtimeErrors':errors,'checksPass':True}
+result={'date':datetime.now(timezone.utc).date().isoformat(),'scope':'React Native Web exports; native Android build/device/TalkBack not tested here','checks':checks,'runtimeErrors':errors,'checksPass':True}
 (OUT/'web-checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
 print(json.dumps({'checks':len(checks),'checksPass':True}))

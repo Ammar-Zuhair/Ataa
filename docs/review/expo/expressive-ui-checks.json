@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-05T01:18:45.679246+00:00",
+  "results": [
+    {
+      "app": "customer",
+      "primaryActionAboveFooter390": true,
+      "reducedMotion": true,
+      "largeBrowserText320": "passed",
+      "nativeFontScale": "not_run"
+    },
+    {
+      "app": "admin",
+      "primaryActionAboveFooter390": true,
+      "reducedMotion": true,
+      "largeBrowserText320": "passed",
+      "nativeFontScale": "not_run"
+    },
+    {
+      "motion": "normal animates; manual pause stops; three cycles stop automatically",
+      "passed": true
+    }
+  ],
+  "checksPass": true,
+  "scope": "RN Web; reduced-motion emulation, 390px hierarchy and 320px browser text scaling; native device/TalkBack not_run"
+}

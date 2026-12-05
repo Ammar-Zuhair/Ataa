@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -40,7 +41,7 @@ assert len({c['android']['package'] for c in identities})==2
 for app,name in zip(identities,['customer','admin']):
     if not app['extra']['previewOnly']: errors.append(f'{name}: missing preview marker')
 
-report={'date':'2026-12-04','projects':projects,'identities':identities,'errors':errors,'checksPass':not errors,
+report={'date':datetime.now(timezone.utc).date().isoformat(),'projects':projects,'identities':identities,'errors':errors,'checksPass':not errors,
         'scope':'Standalone manifests, local imports and shared design/asset snapshots; does not verify APK/device or backend security'}
 (ROOT/'docs/review/expo/structure-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'projects':len(projects),'checksPass':not errors,'errors':errors},ensure_ascii=False))

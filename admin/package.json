@@ -16,10 +16,12 @@
     "export:web": "expo export --platform web"
   },
   "dependencies": {
+    "@expo/vector-icons": "^15.1.1",
     "expo": "58.1.1",
     "expo-clipboard": "58.0.4",
     "expo-font": "58.0.12",
     "expo-image-picker": "58.0.10",
+    "expo-linear-gradient": "~58.0.4",
     "expo-status-bar": "58.0.5",
     "expo-video": "58.0.14",
     "react": "19.3.0",
