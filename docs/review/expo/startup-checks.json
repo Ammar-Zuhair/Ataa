@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-05T16:15:10.019490+00:00",
+  "checksPass": true,
+  "apps": [
+    {
+      "app": "customer",
+      "command": "expo start --go --port 8100",
+      "androidExpoGoDeepLink": {
+        "scheme": null,
+        "availableRuntimes": [
+          "expo",
+          "custom"
+        ],
+        "runtime": "expo",
+        "url": "exp://172.26.91.242:8100?__expo_disable_fab=1&__expo_disable_auto_launch=1&__expo_disable_onboarding=1",
+        "appId": "org.ataa.customer.dev"
+      },
+      "expoGoProtocol": true
+    },
+    {
+      "app": "admin",
+      "command": "expo start --go --port 8101",
+      "androidExpoGoDeepLink": {
+        "scheme": null,
+        "availableRuntimes": [
+          "expo",
+          "custom"
+        ],
+        "runtime": "expo",
+        "url": "exp://172.26.91.242:8101?__expo_disable_fab=1&__expo_disable_auto_launch=1&__expo_disable_onboarding=1",
+        "appId": "org.ataa.admin.dev"
+      },
+      "expoGoProtocol": true
+    }
+  ],
+  "scope": "Explicit --go startup and actual Expo CLI runtime=expo Android deep link; the generic open endpoint may offer a runtime chooser. Not a phone/QR scan or network reachability test"
+}

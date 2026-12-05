@@ -66,6 +66,8 @@ jobs:
             pnpm --dir "$project" exec expo export --platform all --max-workers 2
           done
       - run: python3 scripts/quality/check_native_projects.py
+      - name: Verify Expo Go launch links
+        run: python3 scripts/expo/check_startup.py
       - name: Install browser test tools
         run: |
           python3 -m pip install playwright==1.62.0

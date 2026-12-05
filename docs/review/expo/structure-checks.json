@@ -3,13 +3,13 @@
   "projects": [
     {
       "name": "customer",
-      "localImportsChecked": 10,
+      "localImportsChecked": 174,
       "package": "ataa-customer",
       "separateLockfile": true
     },
     {
       "name": "admin",
-      "localImportsChecked": 10,
+      "localImportsChecked": 191,
       "package": "ataa-admin",
       "separateLockfile": true
     },
@@ -22,7 +22,7 @@
   ],
   "identities": [
     {
-      "name": "عطاء — العميل",
+      "name": "عطاء",
       "slug": "ataa-customer",
       "version": "0.1.0",
       "orientation": "default",

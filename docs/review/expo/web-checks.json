@@ -23,7 +23,7 @@
       "scope": "RN Web preview"
     },
     {
-      "check": "25 screens across 320/390/800 landscape: no horizontal page overflow or JS runtime errors",
+      "check": "25 screens across 320/390/800 landscape: no unwanted public label, horizontal overflow or JS runtime errors",
       "status": "passed",
       "scope": "RN Web preview"
     }

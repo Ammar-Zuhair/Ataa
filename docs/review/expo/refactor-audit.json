@@ -1,0 +1,12 @@
+{
+  "domain": "all",
+  "filesScanned": 97,
+  "score": 100,
+  "grade": "A",
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "scope": "Unprompted regex audit of separated Native TS/TSX modules; not a native visual/accessibility/device certification",
+  "physicalDevice": "not_run",
+  "visualReview": "Reviewed exported public/admin home screenshots; accepted layout preserved"
+}

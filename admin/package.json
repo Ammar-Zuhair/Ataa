@@ -8,16 +8,19 @@
     "node": ">=24.3.0"
   },
   "scripts": {
-    "start": "expo start --port 8101",
-    "tunnel": "expo start --tunnel --port 8101",
-    "web": "expo start --web --port 8101",
+    "start": "expo start --go --port 8101",
+    "tunnel": "expo start --go --tunnel --port 8101",
+    "web": "expo start --go --web --port 8101",
     "typecheck": "tsc --noEmit",
     "export:android": "expo export --platform android",
     "export:web": "expo export --platform web",
     "test": "node --test test/*.test.mjs",
     "prebuild:android": "expo prebuild --platform android --no-install",
     "dev:android": "expo run:android --port 8101",
-    "lint": "eslint src App.tsx app.config.js config test"
+    "lint": "eslint src App.tsx app.config.js config test",
+    "start:dev": "expo start --dev-client --port 8101",
+    "format": "prettier --write App.tsx \"src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check App.tsx \"src/**/*.{ts,tsx}\""
   },
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
@@ -42,6 +45,7 @@
   "devDependencies": {
     "@types/react": "19.3.0",
     "eslint": "10.16.0",
+    "prettier": "3.7.4",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0"
   }

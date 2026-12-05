@@ -33,6 +33,9 @@ with sync_playwright() as p:
     button(customer,'متابعة إلى تعليمات التحويل').click()
     expect(customer.get_by_text('أدخل ريالات صحيحة موجبة حتى 1,000,000,000,000.',exact=True).last).to_be_visible()
     customer.get_by_test_id('amount').fill('٣٠٠٠')
+    button(customer,'حسابي').click()
+    screen(customer,'مساهمتك')
+    expect(customer.get_by_test_id('amount')).to_have_value('٣٠٠٠')
     button(customer,'متابعة إلى تعليمات التحويل').click()
     expect(customer.get_by_text('DEMO-NOT-AN-ACCOUNT',exact=True).first).to_be_visible()
     button(customer,'أرفق صورة الإيصال').click()
@@ -67,6 +70,11 @@ with sync_playwright() as p:
     for label in ['المبلغ يطابق مبلغ الطلب','المستفيد والطريقة يطابقان الطلب','الصورة واضحة وإشارات التكرار محسومة']:
         admin.get_by_role('checkbox',name=label,exact=True).click()
     admin.get_by_test_id('reviewReason').fill('مطابقة مصطنعة لحقول الإيصال')
+    button(admin,'الرئيسية').click()
+    button(admin,'مراجعة الإيصالات').click()
+    button(admin,'فتح الإيصال الخاص للمراجعة').click()
+    expect(admin.get_by_test_id('reviewReason')).to_have_value('مطابقة مصطنعة لحقول الإيصال')
+    expect(admin.get_by_role('checkbox',name='المبلغ يطابق مبلغ الطلب',exact=True)).to_be_checked()
     button(admin,'تأكيد اعتماد المبلغ كاملاً في المثال').click()
     expect(admin.get_by_text('معتمد في المثال',exact=True).first).to_be_visible()
     expect(button(admin,'تأكيد اعتماد المبلغ كاملاً في المثال')).to_have_count(0)
@@ -105,6 +113,7 @@ with sync_playwright() as p:
             page.set_viewport_size({'width':width,'height':height})
             for meta in [s for s in screen_data if s['id'].startswith(prefix+'/')]:
                 screen(page,meta['title'])
+                assert 'عميل' not in page.locator('body').inner_text(), meta['id']
                 if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
                     overflows.append({'app':app,'screen':meta['id'],'width':width})
         page.set_viewport_size({'width':390,'height':844})
@@ -113,7 +122,7 @@ with sync_playwright() as p:
         page.screenshot(path=str(OUT/(app+'-home.png')),full_page=True)
     assert not overflows,overflows
     assert not errors,errors
-    passed('25 screens across 320/390/800 landscape: no horizontal page overflow or JS runtime errors')
+    passed('25 screens across 320/390/800 landscape: no unwanted public label, horizontal overflow or JS runtime errors')
     browser.close()
 
 result={'date':datetime.now(timezone.utc).date().isoformat(),'scope':'React Native Web exports; native Android build/device/TalkBack not tested here','checks':checks,'runtimeErrors':errors,'checksPass':True}

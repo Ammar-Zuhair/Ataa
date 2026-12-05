@@ -1,6 +1,6 @@
-# عطاء — تطبيق العميل
+# عطاء
 
-[افتح معاينة العميل على Expo Snack](https://snack.expo.dev/IEFyegcz1FV_OxuBOe9Gz) — النسخة الجديدة بالتصميم التعبيري وإصلاح تحميل الأصول. نسخة منشورة ثابتة من 5a6c82a؛ تعديل ملفات GitHub لا يحدثها تلقائياً.
+[افتح معاينة عطاء على Expo Snack](https://snack.expo.dev/IEFyegcz1FV_OxuBOe9Gz) — النسخة الجديدة بالتصميم التعبيري وإصلاح تحميل الأصول. نسخة منشورة ثابتة من 5a6c82a؛ تعديل ملفات GitHub لا يحدثها تلقائياً.
 
 [فتح مباشر في Expo Go](exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=IEFyegcz1FV_OxuBOe9Gz) · [QR ثابت دون انتظار جلسة اتصال](../docs/review/expo/snack-customer-qr.svg). أغلق الجلسة القديمة وافتح الرابط الجديد؛ SDK 58 مطلوب.
 
@@ -36,3 +36,11 @@ pnpm web
 ## أساس P3 ونسخ Android
 
 أضيفت app.config.js وeas.json وconfig/ وtest/ وsrc/config وsrc/platform. أوامر run lint وtest وprebuild:android وdev:android مستقلة. هويتا .dev و.preview للتطوير والمعاينة الداخلية، ومجلدا android/ios مولدان ومستثنيان من Git. FCM محضّر ومعطل افتراضيًا ولا يُستدعى من الشاشات؛ لا مشروع Firebase/Expo مختلق أو طلب إذن تلقائي. [دليل التهيئة اللاحقة للمشاريع](../docs/p3/SETUP.md). روابط Snack أعلاه snapshot التصميم المعتمد وليست build لقدرات Native الجديدة.
+
+## تنظيم الصفحات والتشغيل الصحيح
+
+`App.tsx` يركب المزوّد والتنقل فقط؛ `src/screens` يحوي ملفًا لكل صفحة وإجراءاتها، و`src/features` يحفظ الحالة المشتركة، و`src/ui` يفصل المكونات والأنماط. [دليل المسؤوليات وإصلاح أخطاء Expo/TypeScript](../docs/APP_STRUCTURE.md).
+
+`pnpm start` و`pnpm tunnel` يستهدفان Expo Go صراحة. `pnpm start:dev` يستهدف نسخة Development Build المثبتة؛ لا تمسح رابط `exp+…` باستعمال Expo Go. ثبت الحزم داخل هذا المجلد أولًا، ثم أعد تشغيل TypeScript Server إذا بقيت أخطاء المحرر القديمة. إعداد JSX صريح ولا يعتمد على حل ملف expo/tsconfig.base.
+
+لضبط قراءة المصدر: `pnpm format`، وللتحقق `pnpm format:check`.

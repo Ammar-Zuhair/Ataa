@@ -59,7 +59,7 @@ for app in ['customer', 'admin']:
     snack = state['data']['snack']
     assert snack['hashId'] == record['hashId']
     assert snack['sdkVersion'] == record['sdk']
-    assert snack['manifest']['name'] == ('عطاء — معاينة العميل' if app == 'customer' else 'عطاء — معاينة الإدارة')
+    assert snack['manifest']['name'] == ('عطاء' if app == 'customer' else 'عطاء — معاينة الإدارة')
     assert set(snack['code']) == set(record['sourceFiles'])
     actual = hashlib.sha256(json.dumps(snack['code'], ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
     assert actual == record['sourceHash'], 'Published source differs from prepared source'
