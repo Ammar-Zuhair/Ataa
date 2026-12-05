@@ -1,6 +1,6 @@
 # إعادة تصميم عطاء التعبيرية
 
-التاريخ: 2026-12-05. طلب المستخدم زيادة الجاذبية والألوان والأشكال والحركة وتوضيح عناصر التركيز وعبارات تشجع على العطاء. [DESIGN.md](../DESIGN.md) وADR-025 يحفظان الاتجاه الجديد بدل قيود الحياد السابقة. التعديلات على main مباشرة وفق طلبه، مع بقاء P2 بانتظار تجربته واعتماده.
+التاريخ: 2026-12-05. طلب المستخدم زيادة الجاذبية والألوان والأشكال والحركة وتوضيح عناصر التركيز وعبارات تشجع على العطاء. [DESIGN.md](../DESIGN.md) وADR-025 يحفظان الاتجاه الجديد بدل قيود الحياد السابقة. التعديلات على main مباشرة وفق طلبه، ثم اعتمد المالك الشكل وطلب P3 وفق ADR-026، مع بقاء فحوص الاستخدام والجهاز والحقوق الصريحة.
 
 ## ما تغيّر
 
@@ -20,7 +20,7 @@
 - [بناء التصميم](review/expo/expressive-build-checks.json): TypeScript وتوافق Expo وتصدير Web/Android/iOS؛ لا APK أو تجربة هاتف.
 - [بنية الاستقلال](review/expo/structure-checks.json) و[فحص الوثائق](review/expo/document-checks.json) و[تدقيق Unprompted](review/expo/slop-audit.json).
 
-اللقطات من الواجهات الفعلية: [العميل](review/expo/expressive-customer-home.png)، [الإدارة](review/expo/expressive-admin-home.png)، [المساهمة](review/expo/expressive-customer-donate.png)، وتكبير النص [العميل](review/expo/expressive-customer-large-text.png) و[الإدارة](review/expo/expressive-admin-large-text.png). تُراجع بصريًا بعد الاختبار، ولا تمثل اعتماد صاحب المشروع.
+اللقطات من الواجهات الفعلية: [العميل](review/expo/expressive-customer-home.png)، [الإدارة](review/expo/expressive-admin-home.png)، [المساهمة](review/expo/expressive-customer-donate.png)، وتكبير النص [العميل](review/expo/expressive-customer-large-text.png) و[الإدارة](review/expo/expressive-admin-large-text.png). تُراجع بصريًا بعد الاختبار، واعتمد صاحب المشروع الشكل لاحقًا؛ هذا لا يحول اللقطات إلى اختبار جهاز.
 
 نشر التصميم الجديد من commit `5a6c82a` على main: [العميل](https://snack.expo.dev/IEFyegcz1FV_OxuBOe9Gz) و[الإدارة](https://snack.expo.dev/Re6__GdNYOs_ru5fXlLC8). تعليمات الفتح المباشر وQR الثابت في [دليل Expo](EXPO_PREVIEW.md). يحتفظ النشر بإصلاح URI للأصول دون انتظار جلسة حية، والروابط ثابتة لهذا الإصدار ولا يحدثها تعديل GitHub تلقائيًا.
 

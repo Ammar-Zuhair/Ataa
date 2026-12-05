@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "b7bb670ea952fd6b818d05e2f3500bbaa95892c8",
+  "runId": 47523081549,
+  "runUrl": "https://github.com/Ammar-Zuhair/Ataa/actions/runs/47523081549",
+  "customer": {
+    "artifactId": 15934126861,
+    "artifactZipSha256": "54f4f3076b684840b70387fde4e7cbef9db4d596a380286f4360922e0d60f88d",
+    "inspection": {
+      "package": "org.ataa.customer.preview",
+      "minSdk": 24,
+      "targetSdk": 36,
+      "allowBackup": false,
+      "debuggable": false,
+      "versionName": "0.1.0",
+      "versionCode": 1,
+      "bundledJavaScript": true,
+      "arm64": true,
+      "bytes": 25529835,
+      "sha256": "66302d664cba17269dcb762170305a605a1348b6e43f85b7325dc7299786e1e2",
+      "physicalDevice": "not_run"
+    }
+  },
+  "admin": {
+    "artifactId": 15934507159,
+    "artifactZipSha256": "1d78f9599b33a01193a7d0868d8c8b4ae8a2a251e2f9ef6691f969407d7b2f03",
+    "inspection": {
+      "package": "org.ataa.admin.preview",
+      "minSdk": 24,
+      "targetSdk": 36,
+      "allowBackup": false,
+      "debuggable": false,
+      "versionName": "0.1.0",
+      "versionCode": 1,
+      "bundledJavaScript": true,
+      "arm64": true,
+      "bytes": 25522927,
+      "sha256": "99642d189ae331e63cb4cebd056ae1b0336a796e93653bc28c4a6251072040a3",
+      "physicalDevice": "not_run"
+    }
+  },
+  "physicalDevice": "not_run",
+  "fcmDelivery": "blocked_owner_projects_not_ready",
+  "scope": "Real CI-built internal APKs; manifest/ZIP/bytecode/ABI readback, not a physical-device or financial test",
+  "checksPass": true
+}

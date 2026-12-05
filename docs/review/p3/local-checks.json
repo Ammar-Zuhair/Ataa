@@ -73,5 +73,7 @@
   "fcmDelivery": "blocked: owner confirmed projects are not ready; no fake credentials or success",
   "scope": "P3 local technical foundation; not DB/Auth/RLS/financial or full phase/device acceptance",
   "webRegression": "passed: 25 screens across widths and guest/admin flows; reduced/finite/manual motion checks",
-  "snackPublisherCheck": "both --check runs passed with runtime imports only; no new snapshots published"
+  "snackPublisherCheck": "both --check runs passed with runtime imports only; no new snapshots published",
+  "localDockerImageSha256": "bf442c727463d6cc5954805a29e7f3336ec73fa677c94d6dc94d97ff15173a9b",
+  "localDockerUser": "node"
 }

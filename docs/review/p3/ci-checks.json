@@ -1,0 +1,258 @@
+{
+  "checkedAt": "2026-12-05 13:20:24 UTC",
+  "sourceCommit": "b7bb670ea952fd6b818d05e2f3500bbaa95892c8",
+  "workflowRunId": 47523081549,
+  "runUrl": "https://github.com/Ammar-Zuhair/Ataa/actions/runs/47523081549",
+  "allJobsSuccessful": true,
+  "jobs": [
+    {
+      "id": 145685569896,
+      "name": "android-build (admin)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm --dir \"admin\" install --frozen-lockfile",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare Android SDK explicitly",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm --dir \"admin\" prebuild:android",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build self-contained internal APK",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 145685570844,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm --dir backend install --frozen-lockfile",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm --dir backend run lint && pnpm --dir backend typecheck && pnpm --dir backend test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test scripts/spikes/upload-spike.test.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker build -t ataa-backend:ci backend",
+          "conclusion": "success"
+        },
+        {
+          "name": "Smoke test production dependency image",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 145685571236,
+      "name": "android-build (customer)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm --dir \"customer\" install --frozen-lockfile",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare Android SDK explicitly",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm --dir \"customer\" prebuild:android",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build self-contained internal APK",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 145685571355,
+      "name": "repository",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 scripts/quality/test_scan_secrets.py && python3 scripts/quality/scan_secrets.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 scripts/design/check_expo_structure.py && python3 scripts/design/check_documents.py && python3 scripts/design/check_expressive_contrast.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 145685613310,
+      "name": "mobile",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install and verify independent apps",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 scripts/quality/check_native_projects.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install browser test tools",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test native web previews and motion",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15934507159,
+      "name": "ataa-admin-preview-apk",
+      "bytes": 13207356,
+      "digest": "sha256:1d78f9599b33a01193a7d0868d8c8b4ae8a2a251e2f9ef6691f969407d7b2f03",
+      "expiresAt": "2026-12-12T13:19:25Z",
+      "downloadPage": "https://github.com/Ammar-Zuhair/Ataa/actions/runs/47523081549/artifacts/15934507159"
+    },
+    {
+      "id": 15934126861,
+      "name": "ataa-customer-preview-apk",
+      "bytes": 13208709,
+      "digest": "sha256:54f4f3076b684840b70387fde4e7cbef9db4d596a380286f4360922e0d60f88d",
+      "expiresAt": "2026-12-12T13:12:08Z",
+      "downloadPage": "https://github.com/Ammar-Zuhair/Ataa/actions/runs/47523081549/artifacts/15934126861"
+    }
+  ],
+  "retryHistory": [
+    "First run 47522821084 passed backend/mobile/repository; Android setup failed because ubuntu-latest no longer exposed sdkmanager. Fixed pinned Ubuntu24.04 and explicit SDK provisioning.",
+    "The first admin attempt in run 47523081549 could not resolve Gradle Foojay plugin 1.0.0. That plugin and implementation POMs were reachable; rerunning that failed job alone succeeded without library/source downgrade."
+  ],
+  "physicalDevice": "not_run",
+  "fcmDelivery": "blocked_owner_projects_not_ready",
+  "phaseGate": "technical-foundation-built-and-verified; final P3 acceptance pending external projects and real-device checks"
+}

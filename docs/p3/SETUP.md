@@ -27,3 +27,7 @@ EXPO_PUBLIC_ENABLE_PUSH=false افتراضيًا؛ true دون ملف Firebase �
 `node --test scripts/spikes/upload-spike.test.mjs` ينقل PNG اصطناعيًا عبر loopback إلى ملف مؤقت خاص، يفحص البصمة والنوع والحجم ومنع GET/overwrite وينظف الملف. هو spike نقل، لا endpoint إنتاج أو فحص صورة كامل أو Supabase Storage/RLS.
 
 GitHub Actions يفحص المشاريع والشاشات والأسرار وصورة الخادم وAPK arm64 بعد push/main؛ artifact الداخلي يحتفظ به 7 أيام. نجاحه يقرأ من GitHub؛ وجود YAML لا يثبته. `python3 scripts/quality/scan_secrets.py` يكشف أنماطًا معروفة وملفات credentials دون طباعة قيم، ولا يضمن كشف كل سر ممكن.
+
+## الحزم الناتجة
+
+نجحت حزم العميل والمدير على [CI](https://github.com/Ammar-Zuhair/Ataa/actions/runs/47523081549). روابط artifacts وبصمات APK في [تقرير P3](../P3_REVIEW.md). Android7/min24 فأحدث وARM64 للحزمتين الحاليتين. الملفات مستقلة ذات بيانات معاينة مصطنعة؛ لا تحوّل الـAPK إلى دليل إرسال FCM أو تجربة هاتف.
